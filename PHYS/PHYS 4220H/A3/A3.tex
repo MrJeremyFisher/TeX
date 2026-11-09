@@ -123,9 +123,9 @@ propagation constant in a conductor,
 $$
   \ti{k}^2=\mu\epsilon\omega^2+i\mu\sigma\omega=\mu\omega\left[\epsilon\omega+i\sigma\right]
 $$
-Go through the algebra to find expressions for the real ($\mathcal{k}$) and imaginary ($\kappa$) parts
-of the propagation constant. i.e. find $\mathcal{k}$ and $\kappa$, where
-$\ti{k}=\mathcal{k}+\kappa$.
+Go through the algebra to find expressions for the real ($\mathcal{K}$) and imaginary ($\kappa$) parts
+of the propagation constant. i.e. find $\mathcal{K}$ and $\kappa$, where
+$\ti{k}=\mathcal{K}+i\kappa$.
 \end{problem}
 \begin{soln}
   To do this I will write $\ti{k}$ in polar form, apply the square root, then use
@@ -155,7 +155,7 @@ $\ti{k}=\mathcal{k}+\kappa$.
     \ti{k}=\omega\sqrt{\frac{\mu\epsilon}{2}}\left[\sqrt{\sqrt{1+\left(\frac{\sigma}{\epsilon\omega}\right)^2}+1}+i\sqrt{\sqrt{1+\left(\frac{\sigma}{\epsilon\omega}\right)^2}-1}\right].
   $$
   so
-  $$\mathcal{k}=\omega\sqrt{\frac{\mu\epsilon}{2}}\sqrt{\sqrt{1+\left(\frac{\sigma}{\epsilon\omega}\right)^2}+1}$$
+  $$\mathcal{K}=\omega\sqrt{\frac{\mu\epsilon}{2}}\sqrt{\sqrt{1+\left(\frac{\sigma}{\epsilon\omega}\right)^2}+1}$$
   and
   $$\kappa=\omega\sqrt{\frac{\mu\epsilon}{2}}\sqrt{\sqrt{1+\left(\frac{\sigma}{\epsilon\omega}\right)^2}-1}.$$
 \end{soln}
@@ -186,7 +186,7 @@ bowl of soup in the microwave.
           the reflection and transmission coefficients are
           $$r=\frac{n_{air}-n_{steel}}{n_{air}+n_{steel}}\quad t=\frac{2n_{air}}{n_{air}+n_{steel}}.$$
           We can ballpark $n_{air}\approx 1$ (I found it to be around $0.995$) and obtain $n_{steel}$ using our expression for
-          $\ti{k}$. The expressions for $\mathcal{k}$ and $\kappa$ are very similar since $\sigma\gg 1$. Approximating the two as equal and
+          $\ti{k}$. The expressions for $\mathcal{K}$ and $\kappa$ are very similar since $\sigma\gg 1$. Approximating the two as equal and
           plugging in numbers, noting that $\omega =2\pi\nu$ we obtain $\ti{k}\approx \qty{1.2e5}{\per\meter}(1+i)$ and hence
           $\ti{n}_{steel}=c\ti{k}/\omega\approx \num{2.25e3}(1+i)$. Plugging these into the field coefficients we get that
           $r\approx -0.999$ and $t\approx \num{8.8e-4}$. This lines up at least a bit with what I would expect a metal to do with microwaves, mostly reflection.
@@ -352,30 +352,27 @@ which have been labeled TE$_{10}$ and TM$_{11}$.
 \begin{soln}~
   \begin{enumerate}[label=(\alph*)]
     \item The figure indicates that $k_{10}(\omega\approx\qty{1}{\giga\hertz})=0$ and $k_{11}(\omega\approx\qty{2}{\giga\hertz})=0$.
-          This is two equations in two unknowns,
-          \begin{equation*}
-            0=\sqrt{\left(\frac{10^9}{c}\right)^2-\pi^2\left(\frac{1}{a^2}\right)}
-          \end{equation*}
+          We consider then $\omega_{11}=\omega_{10}\sqrt{1+\frac{a^2}{b^2}}$ which we can rearrange to get that
+          $a/b=\sqrt{3}$ or $a/b\approx 7/4$.
+    \item For this mode, $\omega_{nm}\approx \qty{3.5}{\giga\hertz}\approx\omega_{10}\sqrt{n^2+\left(\frac{7}{4}\right)^2m^2}$
+          which we can rearrange to give $\frac{7}{2}\sqrt{1-\frac{m^2}{4}}=n$. Since we want $n\in\mathbb{Z}$,
+          we require that $\frac{m^2}{4}<1\implies m<2$ which gives $m=0$ or $m=1$, neither of which give an integer value for $n$.
+          So we extend to $m=2$ (because of the approximations we made along the way), which gives $n=0$.
+          This means the mode cannot be TM (as one of the indices is zero), and so must be TE$_{20}$. I don't think the mode is degenerate, other modes with different
+          $n$ or $m$ will have different cutoffs.
+    \item The intensity penetration depth is $1/2\Im(k_{mn})$. $\qty{0.5}{\giga\hertz}$ light has frequency below the cutoff for the waveguide ($\omega_{10}$)
+          and so we expect it to decay quickly and have short penetration depth. The lowest cutoff frequency is $\omega_{10}=\qty{1}{\giga\hertz}$ so the propagation constant
+          for $\qty{0.5}{\giga\hertz}$ light is $\sqrt{1-(0.5)^2}/c\approx \qty{2.9}{\per\meter}$ which gives a penetration depth of around \qty{20}{\centi\meter}.
+    \item We can write the phase velocity as
+          $$v_p=\frac{c}{\sqrt{1-(\frac{\omega_{mn}}{\omega})}}.$$
+          The cutoff frequencies here are (in $\unit{\giga\hertz}$) $\omega_{10}=4/7$ and $\omega_{11}=4/\sqrt{65}$.
+          The mode with the higher $\omega_{mn}$ will have higher $v_p$ as the denominator will shrink for fixed $\omega$. This means that
+          TE$_10$ will have greater phase velocity.
+    \item The group velocity is given by
+          $$v_g=\left(\frac{dk}{d\omega}\right)^{-1}$$
           and
-          \begin{equation}
-            0=\sqrt{\left(\frac{2\cdot 10^9}{c}\right)^2-\pi^2\left(\frac{1}{a^2}+\frac{1}{b^2}\right)}.
-            \label{eqn:ab}
-          \end{equation}
-          Squaring both of these and setting them equal yields
-          $$\frac{c\pi}{\sqrt{3}\cdot 10^9}=b\approx 0.54$$
-          and plugging that into \cref{eqn:ab},
-          $$0=\sqrt{\left(\frac{2\cdot 10^9}{c}\right)^2-\pi^2\left(\frac{1}{a^2}+\left(\frac{10^9}{c\pi}\right)^2\right)}$$
-          which tells us that $a\approx0.94.$
-          The aspect ratio is then approximately $0.9/0.5$ WHICH IS WRONG :(
-
-    \item Label the mode currently designated as “??” on the plot. If this mode is
-          degenerate (either as TE and TM or in $mn$), make this clear.
-    \item Estimate the penetration depth of
-          $\omega=\qty{0.5}{\giga\hertz}$ light down this hollow channel.
-    \item At $\omega=\qty{2.1}{\giga\hertz}$, which mode propagates with a larger phase velocity, TE$_{10}$
-          or TM$_{11}$?
-    \item $\omega=\qty{2.1}{\giga\hertz}$, which mode propagates with a larger group velocity, TE$_{10}$
-          or TM$_{11}$?
+          $$\frac{dk}{d\omega}=\frac{\omega/c}{\sqrt{\omega^2-\omega_{mn}^2}}=\frac{1}{c\sqrt{1-\frac{\omega_{mn}^2}{\omega^2}}}$$
+          Here the mode with \emph{smaller} $\omega_{mn}$ will have higher group velocity (because of the inverse), which means the TM$_{11}$ mode wins.
   \end{enumerate}
 \end{soln}
 \end{document}
