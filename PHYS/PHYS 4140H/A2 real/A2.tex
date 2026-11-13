@@ -1,0 +1,381 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,bm}
+\usepackage{xcolor}
+\usepackage{cancel}
+\usepackage{graphicx}
+\usepackage{changepage}
+\usepackage{circuitikz}
+\usepackage{pgfplots}
+\usepackage{minted}
+\usepackage{physics}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{siunitx}
+\usepackage{fontspec}
+\usepackage{relsize}
+\usepackage{subfig}
+\usepackage{todonotes}
+\usepackage{contour}
+\usepackage{pgffor}
+\usepackage{multicol, multirow, booktabs}
+\usepackage[breakable]{tcolorbox}
+\usepackage[inline]{enumitem}
+
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+\newtheorem{soln}{Solution}
+
+\pgfplotsset{compat=newest}
+\usetikzlibrary{lindenmayersystems}
+\usetikzlibrary{arrows}
+\usetikzlibrary{calc}
+\usetikzlibrary{positioning, fit}
+\usetikzlibrary{3d, perspective}
+\usetikzlibrary{math}
+\usetikzlibrary{fadings}
+\usetikzlibrary{angles,quotes} 
+\usetikzlibrary{decorations.markings}
+
+\definecolor{incolor}{HTML}{303F9F}
+\definecolor{outcolor}{HTML}{D84315}
+\definecolor{cellborder}{HTML}{CFCFCF}
+\definecolor{cellbackground}{HTML}{F7F7F7}
+\newcommand{\ui}{\hat{i}}
+\newcommand{\uj}{\hat{j}}
+\newcommand{\uk}{\hat{k}}
+\newcommand{\ux}{\hat{\mathbf{x}}}
+\newcommand{\uy}{\hat{\mathbf{y}}}
+\newcommand{\uz}{\hat{\mathbf{z}}}
+\newcommand{\uv}[1]{\hat{\bv{{#1}}}}
+\newcommand{\pr}[1]{{#1^\prime}}
+\newcommand{\pd}[2][]{{\frac{\partial^{#1}}{\partial {{#2}^{#1}}}}}
+\newcommand{\dif}[2][]{{\frac{d^{#1}}{d{{#2}^{#1}}}}}
+\newcommand{\grd}{\nabla}
+
+\pgfdeclarelayer{background}  
+\pgfsetlayers{background,main}
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+
+\makeatletter
+\newcommand{\boxspacing}{\kern\kvtcb@left@rule\kern\kvtcb@boxsep}
+\makeatother
+\newcommand{\prompt}[4]{
+    \ttfamily\llap{{\color{#2}[#3]:\hspace{3pt}#4}}\vspace{-\baselineskip}
+}
+
+\newcommand{\thevenin}[2]{
+  \begin{center}
+    \begin{circuitikz} \draw
+      (0,0) -- (2,0) to[battery1, l_=$V_{Th}\eq#1$] (2,2) 
+      to[resistor, l_=$R_{Th}\eq#2$] (0,2)
+      ;
+      \draw [o-] (-.07,2.079);
+      \draw [o-] (-.07,0.079);
+    \end{circuitikz}
+  \end{center}
+}
+
+\newcommand{\norton}[2]{
+  \begin{center}
+    \begin{circuitikz} \draw
+      (0,0) -- (3,0) to[american current source, l_=$I_{N}\eq#1$] (3,2) -- (0,2) (2,0)
+      to[resistor, l=$R_{N}\eq#2$] (2,2)
+      ;
+      \draw [o-] (-.07,2.079);
+      \draw [o-] (-.07,0.079);
+    \end{circuitikz}
+  \end{center}
+}
+
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Curl}{curl}
+\DeclareMathOperator{\sgn}{sgn}
+
+\newcommand{\highlight}[1]{\colorbox{yellow}{$\displaystyle #1$}}
+\newcommand{\ti}[1]{\widetilde{#1}}
+\renewcommand{\div}[1]{\bv{\nabla}\cdot #1}
+\renewcommand{\curl}[1]{\bv{\nabla}\times #1}
+
+\newfontface{\Kaufmann}{Kaufmann}
+\DeclareTextFontCommand{\kf}{\Kaufmann}
+\newcommand{\scriptr}{\fontsize{12pt}{12pt}\kf{r}\fontsize{10pt}{10pt}}
+
+\newfontface{\KaufmannB}{Kaufmann Bold}
+\DeclareTextFontCommand{\kfb}{\KaufmannB}
+\newcommand{\bscriptr}{\fontsize{12pt}{12pt}\kfb{r}\fontsize{10pt}{10pt}}
+\newcommand{\justif}[2]{&{#1}&\text{#2}}
+\newcommand{\bv}[1]{\bm{\mathrm{#1}}}
+
+\title{Physics 4140H: Assignment II}
+\author{Jeremy Favro (0805980) \\ Trent University, Peterborough, ON, Canada}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% PROBLEM 1
+\begin{problem}~
+\begin{enumerate}[label=(\roman*)]
+  \item A double pendulum consists of two simple pendula, with one pendulum
+        suspended from the bob of the other. If the two pendula have equal lengths and
+        have bobs of equal mass and if both pendula are confined to move in the same
+        plane, set up the Lagrangian. (you need not find the LEOM)
+  \item A particle moves in a plane under the influence of a force field, $F=-Ar^2$
+        directed towards the origin where $A$ is a constant. Let the potential be
+        zero at the center. Set up the Lagrangian for the motion of the particle.
+  \item A particle of mass $m$ moves in one dimension under the influence of a force
+        $F(x,t)=ke^{-t/\tau}/x^2$ where $k$ and $\tau$ are positive constants. Compute the Lagrangian function.
+\end{enumerate}
+\end{problem}
+\begin{soln}
+  ~
+  \begin{enumerate}[label=(\roman*)]
+    \item To begin we write $x_1=\ell\sin\theta_1$ and $y_1=-\ell\cos\theta_1$ where $\ell$ is the length of the pendula
+          and $\theta_1$ is the angle measured from the negative $y$-axis (the pendulum is anchored at the origin).
+          We can then further write the coordinates for the second pendulum, $x_2=\ell\left(\sin\theta_1+\sin\theta_2\right)$
+          and $y_2=-\ell(\cos\theta_1+\cos\theta_2)$ where $\theta_2$ is measured from again the negative $y$-axis, but (in my head) as if it
+          were anchored to the second mass.
+          We can differentiate these to obtain velocities,
+          \begin{align*}
+            \dot{x}_1 & =\ell\cos\theta_1\dot{\theta}_1                                            \\
+            \dot{y}_1 & =\ell\sin\theta_1\dot{\theta}_1                                            \\
+            \dot{x}_2 & =\ell\left(\cos\theta_1\dot{\theta}_1 +\cos\theta_2\dot{\theta}_2 \right)  \\
+            \dot{y}_2 & =\ell\left(\sin\theta_1\dot{\theta}_1 +\sin\theta_2\dot{\theta}_2 \right).
+          \end{align*}
+          Then as usual $L=T-U$ and $T=mv^2/2$ and $v^2=\dot{x}^2+\dot{y}^2$. Since we in effect have two particles we have
+          two kinetic energy terms,
+          \begin{align*}
+            T & =\frac{1}{2}m\left(\dot{x}_1^2+\dot{x}_2^2+\dot{y}_1^2+\dot{y}_2^2\right) \\
+              & =\frac{1}{2}m\ell^2
+            \left(\cos^2\theta_1\dot{\theta}_1^2
+            +\left(\cos\theta_1\dot{\theta}_1 +\cos\theta_2\dot{\theta}_2 \right)^2
+            +\sin^2\theta_1\dot{\theta}_1^2
+            +\left(\sin\theta_1\dot{\theta}_1 +\sin\theta_2\dot{\theta}_2 \right)^2
+            \right)                                                                       \\
+              & =\frac{1}{2}m\ell^2
+            \left(\dot{\theta}_1^2
+            +\cos^2\theta_1\dot{\theta}_1^2 +\cos^2\theta_2\dot{\theta}_2^2+2\cos\theta_1\dot{\theta}_1\cos\theta_2\dot{\theta}_2
+            +\sin^2\theta_1\dot{\theta}_1^2 +\sin^2\theta_2\dot{\theta}_2^2+2\sin\theta_1\dot{\theta}_1\sin\theta_2\dot{\theta}_2
+            \right)                                                                       \\
+              & =\frac{1}{2}m\ell^2
+            \left(2\dot{\theta}_1^2+\dot{\theta}_2^2
+            +2\dot{\theta}_1\dot{\theta}_2\left[\cos\theta_1\cos\theta_2
+              +\sin\theta_1\sin\theta_2\right]
+            \right)                                                                       \\
+              & =\frac{1}{2}m\ell^2
+            \left(2\dot{\theta}_1^2+\dot{\theta}_2^2
+            +2\dot{\theta}_1\dot{\theta}_2\cos(\theta_1-\theta_2)
+            \right).
+          \end{align*}
+          The potential is much easier to write out. As usual $L=mgh$ but we need two terms, one per particle. The first is simply
+          $-mg\ell\cos\theta_1$ and the second is $-mg\ell(\cos\theta_1 +\cos\theta_2)$ and so
+          $U=-mg\ell\left(2\cos\theta_1 +\cos\theta_2\right)$ which implicitly sets the origin for the potential when the pendulums are horizontal.
+          This gives a total Lagrangian of
+          $$L=T-U=\frac{1}{2}m\ell^2
+            \left(2\dot{\theta}_1^2+\dot{\theta}_2^2
+            +2\dot{\theta}_1\dot{\theta}_2\cos(\theta_1-\theta_2)
+            \right)+mg\ell\left(2\cos\theta_1 +\cos\theta_2\right).$$
+    \item Here the particle's kinetic energy is
+          $$T=\frac{1}{2}mv^2$$
+          as usual. Here it will be convenient, since the force is in terms of $r$, to use $\theta$ and $r$ as our coordinates.
+          Hence $v=\dot{r}^2+r^2\dot{\theta}^2$. Then the potential can be found by recalling that $\bv{F}=-\bv{\nabla}U$ and since we expect that
+          the force is directed radially inwards towards the origin, $$-\bv{\nabla}U=-\frac{dU}{dr}$$
+          so $U=-Ar^3/3+C$, and we set $C=0$ so that the potential is zero at the origin. Then
+          $$L=T-U=\frac{1}{2}m\left(\dot{r}^2+r^2\dot{\theta}^2\right)+\frac{A}{3}r^3$$
+    \item In one dimension the kinetic energy is simply $m\dot{x}^2/2$. The potential is
+          $$U=-\int F(x,t)dx=\frac{k}{x}e^{-t/\tau}$$
+          and so the Lagrangian is
+          $$L=T-U=\frac{1}{2}m\dot{x}^2-\frac{k}{x}e^{-t/\tau}.$$
+  \end{enumerate}
+\end{soln}
+
+% PROBLEM 2
+\begin{problem} An inclined plane of mass $M$ is sliding on a smooth
+horizontal surface, while a particle of mass $m$ is
+sliding on a smooth inclined surface. Find equations of motion of the particle and the inclined plane.
+\end{problem}
+\begin{soln}
+  We will define two coordinate systems, then write one in the other. One will be natural for the ramp,
+  having $x$ in the direction of motion and $y$ up with the origin where the ramp starts moving from.
+  The other will have $x$ down the ramp and $y$ normal to the ramp's surface with its origin at the top of the ramp.
+  This lets us write, for the particle, $\dot{x}_{tot}=\dot{x}_{ramp}+\dot{x}_{blk}\cos\theta$ and
+  $\dot{y}_{tot}=-\dot{x}_{blk}\sin\theta$ and hence
+  $$T_{blk}=\frac{1}{2}M\dot{x}_{ramp}^2+\frac{1}{2}m(\dot{x}_{ramp}^2+2\dot{x}_{blk}\dot{x}_{ramp}\cos\theta+\dot{x}_{blk}^2).$$
+  The potential for the block is $U=mgh=-mgx_{blk}\sin\theta$ with zero being at the top of the ramp.
+  This lets us write
+  $$L=T-U=\frac{1}{2}M\dot{x}_{ramp}^2+\frac{1}{2}m(\dot{x}_{ramp}^2+2\dot{x}_{blk}\dot{x}_{ramp}\cos\theta+\dot{x}_{blk}^2)+mgx_{blk}\sin\theta$$
+  and then the LEOMs (in $x_{ramp}$ and $x_{blk}$),
+  \begin{align*}
+    \frac{\partial L}{\partial x_{ramp}}                                         & =0,                                                            \\
+    \frac{\partial L}{\partial x_{blk}}                                          & =mg\sin\theta.                                                 \\
+    \frac{\partial L}{\partial \dot{x}_{ramp}}                                   & =M\dot{x}_{ramp}+m(\dot{x}_{ramp}+\dot{x}_{blk}\cos\theta)     \\
+    \implies \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{x}_{ramp}}\right) & =M\ddot{x}_{ramp}+m(\ddot{x}_{ramp}+\ddot{x}_{blk}\cos\theta), \\
+    \frac{\partial L}{\partial \dot{x}_{blk}}                                    & =m(\dot{x}_{ramp}\cos\theta+\dot{x}_{blk})                     \\
+    \implies \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{x}_{ramp}}\right) & =m(\ddot{x}_{ramp}\cos\theta+\ddot{x}_{blk}).
+  \end{align*}
+  Hence the LEOMs tell us that
+  $$
+    \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{x}_{ramp}}\right)-\frac{\partial L}{\partial x_{ramp}}
+    =M\ddot{x}_{ramp}+m(\ddot{x}_{ramp}+\ddot{x}_{blk}\cos\theta)=0
+  $$
+  and that
+  $$
+    \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{x}_{blk}}\right)-\frac{\partial L}{\partial x_{blk}}
+    =m(\ddot{x}_{ramp}\cos\theta+\ddot{x}_{blk})-mg\sin\theta=0.
+  $$
+  We can solve these for $\ddot{x}_{ramp}$ and $\ddot{x}_{blk}$ to obtain
+  $$
+    \ddot{x}_{ramp}=-\frac{g\sin\theta\cos\theta}{\frac{m+M}{m}-\cos^2\theta}
+  $$
+  and
+  $$
+    \ddot{x}_{blk}=\frac{g\sin\theta}{1-\frac{m\cos^2\theta}{m+M}}.
+  $$
+  These are constant, unsurprisingly given that neither mass is accelerating. This makes them easy to integrate. If we assume the masses are sliding
+  initially with zero velocity and begin at their respective origins,
+  $$
+    x_{ramp}=-\frac{gt^2\sin\theta\cos\theta}{2\left[\frac{m+M}{m}-\cos^2\theta\right]}
+  $$
+  and
+  $$
+    x_{blk}=\frac{gt^2\sin\theta}{2\left[1-\frac{m\cos^2\theta}{m+M}\right]}.
+  $$
+\end{soln}
+
+% PROBLEM 3
+\begin{problem}~
+\begin{enumerate}[label=(\alph*)]
+  \item Two blocks, each of mass $M_1$ and $M_2$, are connected by an extensionless, uniform string of
+        length $\ell$. One block (of mass $M_1$) is placed on a smooth horizontal surface, and the other
+        block (of mass $M_2$) hangs over the side, the string passing over a frictionless pulley.
+        Obtain the Lagrange's equation of motion of the system for the following cases of
+        \begin{enumerate}[label=(\roman*)]
+          \item $M_2> M_1$
+          \item $M_1=M_2$
+        \end{enumerate}
+  \item A particle of mass $m$ moves under the influence of gravity along the helix $z=k\theta$, where
+        $k$ is a constant and $z$ is vertical. Obtain Lagrange's equation of motion.
+  \item A pendulum consists of a mass $m$ suspended by a massless spring with unextended length
+        $b$ and spring constant $k$. Find Lagrange's equation of motion.
+\end{enumerate}
+\end{problem}
+\begin{soln}~
+  \begin{enumerate}[label=(\alph*)]
+    \item Since the string does not stretch, the speed of each block is equal and we can write $T=\dot{y}^2(M_1+M_2)/2$ where $y$ is the coordinate
+          of the hanging block, zero when pulled all the way up.
+          If we set the potential energy as zero when the hanging block is pulled all the way up then $U=-mgy$ and hence
+          $$L=\frac{1}{2}(M_1+M_2)\dot{y}^2+M_2gy.$$
+          The derivatives for the LEOM are
+          $$\frac{\partial L}{\partial y}=mg,\frac{\partial L}{\partial \dot{y}}=(M_1+M_2)\dot{y}\implies \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{y}}\right)=(M_1+M_2)\ddot{y}.$$
+          and hence LEOM tells us that
+          $$(M_1+M_2)\ddot{y}-M_2g=0\implies y=\frac{M_2g}{2\left(M_1+M_2\right)}t^2+Ct+C_1$$
+          where $C=v_0$ and $C_1=y_0$. The Lagrangian is the same for either relative magnitude of the masses, I think.
+    \item I assume this is meant to include that the spiral is of a fixed radius, which I'll call $R$, otherwise there is insufficient
+          information. This gives $x=R\cos\theta$, $y=R\sin\theta$ and $z=k\theta$ (assuming $\theta$ is the planar angle) and hence
+          $\dot{x}=-R\dot{\theta}\sin\theta$, $\dot{y}=R\dot{\theta}\cos\theta$, $\dot{z}=k\dot{\theta}$. Hence
+          $$T=\frac{1}{2}m\left(R^2\dot{\theta}^2+k^2\dot{\theta}^2\right).$$
+          We can define $U$ as we'd expect, $U=mgz=mgk\theta$ where $U=0$ at $z=0$, so we implicitly force that $\theta$ only be zero on the first
+          spiral of the helix, and extend beyond $2\pi$. Then
+          $$L=\frac{1}{2}m\left(R^2+k^2\right)\dot{\theta}^2-mgk\theta,$$
+          $$\frac{\partial L}{\partial \theta}=-mgk,\frac{\partial L}{\partial \dot{\theta}}=m\left(R^2+k^2\right)\dot{\theta}\implies \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{y}}\right)=m\left(R^2+k^2\right)\ddot{\theta}.$$
+          and so
+          $$\ddot{\theta}=-\frac{gk}{\left(R^2+k^2\right)}$$
+          as usual we can integrate twice to obtain $\theta(t)$.
+    \item Assuming the spring is fixed to stretch only in one direction (towards the mass), call the total length of the spring
+          $b+x(t)$ and the angle from the negative $y$-axis $\theta$. Then $x_{mass}=(b+x)\sin\theta$ and $y_{mass}=(b+x)\cos\theta$ and so
+          $\dot{x}_{mass}=\dot{x}\sin\theta+(b+x)\dot{\theta}\cos\theta$ and $\dot{y}_{mass}=\dot{x}\cos\theta-(b+x)\dot{\theta}\sin\theta$. We can then write
+          \begin{align*}
+            T & =\frac{1}{2}m\left[(\dot{x}\sin\theta+(b+x)\dot{\theta}\cos\theta)^2+(\dot{x}\cos\theta-(b+x)\dot{\theta}\sin\theta)^2\right] \\
+              & =\frac{1}{2}m\left[\dot{x}^2\sin^2\theta
+              +2\dot{x}\dot{\theta}\sin\theta(b+x)\cos\theta+(b+x)^2\dot{\theta}^2\cos^2\theta
+              -2(b+x)\dot{x}\dot{\theta}\cos\theta\sin\theta+\dot{x}^2\cos^2\theta+(b+x)^2\dot{\theta}^2\sin^2\theta
+            \right]                                                                                                                           \\
+              & =\frac{1}{2}m\left[\dot{x}^2+(b+x)^2\dot{\theta}^2\right].
+          \end{align*}
+          We can then write the potential as $U=-mg(b+x)\cos\theta+kx^2/2$ and set our zero when the pendulum is horizontal and the spring is unstretched/uncompressed (has no stored work).
+          This means
+          $$L=\frac{1}{2}m\left[\dot{x}^2+(b+x)^2\dot{\theta}^2\right]+mg(b+x)\cos\theta-\frac{1}{2}kx^2.$$
+          Then we will end up with two LEOMs,
+          $$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{x}}\right)-\frac{\partial L}{\partial x}=0\implies m\ddot{x}=m(b+x)\dot{\theta}^2+mg\cos\theta-kx$$
+          and
+          $$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\theta}}\right)-\frac{\partial L}{\partial \theta}=0\implies m(b+x)\ddot{\theta}+2m\dot{x}\dot{\theta}=-mg\sin\theta.$$
+          I'm going to stop there as I'm short on time to solve these ODEs.
+  \end{enumerate}
+\end{soln}
+
+% PROBLEM 4
+\begin{problem} A particle is constrained to move on a circular wire rotating with constant angular
+speed $\omega$ about a vertical diameter.
+\begin{enumerate}[label=(\alph*)]
+  \item How many degrees of freedom are there for the particle
+  \item Obtain Lagrange's equation of motion.
+  \item Equilibrium position: The value of the generalized coordinate, for which the second time
+        derivative of the generalized coordinate is zero. There are three equilibrium positions for
+        the particle. What are they?
+\end{enumerate}
+\end{problem}
+\begin{soln}
+  \begin{enumerate}[label=(\alph*)]
+    \item One, the angle around the circle.
+    \item Here (assuming the wire is of radius $R$)
+          $$T=\frac{1}{2}m(R^2\sin^2\theta\omega^2+R^2\dot{\theta}^2)$$
+          and $U=-mgR\cos\theta$ where $\theta$ is measured from the negative $z$-axis so that it is zero when the bead rests
+          at the bottom of the circle. This sets a zero on the potential when $\theta=\pm\pi/2$, halfway up the circle on either side.
+          $L$ is then
+          $$L=\frac{1}{2}m(R^2\sin^2\theta\omega^2+R^2\dot{\theta}^2)+mgR\cos\theta$$
+          and we obtain
+          $$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\theta}}\right)-\frac{\partial L}{\partial \theta}=0\implies
+            \ddot{\theta}=\omega^2\sin\theta\cos\theta-\frac{g}{R}\sin\theta.
+          $$
+    \item $$\ddot{\theta}=\omega^2\sin\theta\cos\theta-\frac{g}{R}\sin\theta=0$$
+          has a solution for $\theta=0$ or $\pi$, when the bead is at the top and bottom of the loop (fairly obvious) and when
+          $$\omega^2\sin\theta\cos\theta=\frac{g}{R}\sin\theta$$
+          i.e. when the angular and gravitational accelerations cancel out. We can solve the above
+          for $\theta$ (provided $\theta\neq n\pi$ for $n\in\mathbb{Z}$),
+          $$\theta=\arccos(\frac{g}{R\omega^2}).$$
+  \end{enumerate}
+\end{soln}
+
+% PROBLEM 5
+\begin{problem} A simple pendulum of length $b$ and bob with mass $m$ is attached to a massless support moving
+vertically with a constant acceleration $a$.
+\begin{enumerate}[label=(\alph*)]
+  \item Discuss the dynamics of the mass, when the support is moving vertically upwards.
+        Determine (i) the equations of motion and (ii) the period for small oscillations.
+  \item Discuss the dynamics of the mass, when the support is moving vertically downwards.
+        Determine (i) the equations of motion and (ii) the period for small oscillations.
+\end{enumerate}
+\end{problem}
+\begin{soln}
+  In either case accelerating the support is akin to modifying the gravity the pendulum experiences. 
+\begin{enumerate}[label=(\alph*)]
+  \item The pendulum has $x=b\sin\theta$ and $y=at^2/2-b\cos\theta$ where the first term is taking care of the change in position
+  of the pendulum due to the vertical acceleration. This gives $\dot{x}=b\dot{\theta}\cos\theta$ and 
+  $\dot{y}=at+b\dot{\theta}\sin\theta$ and hence 
+  $$T=\frac{1}{2}m(b^2\dot{\theta}^2+a^2t^2+2atb\dot{\theta}\sin\theta).$$
+  The potential comes out readily by acknowledging that accelerating upwards ``increases'' gravity,
+  $$U=mg(\frac{1}{2}at^2-b\cos\theta)$$
+  and so 
+  $$L=\frac{1}{2}m(b^2\dot{\theta}^2+a^2t^2+2atb\dot{\theta}\sin\theta)-mg(\frac{1}{2}at^2-b\cos\theta)$$
+  and so 
+  $$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\theta}}\right)-\frac{\partial L}{\partial \theta}
+  =
+  m(b^2\ddot{\theta}+ab\sin\theta+\cancel{atb\dot{\theta}\cos\theta})
+  -\cancel{m(atb\dot{\theta}\cos\theta)}+mgb\sin\theta=0
+  $$
+  so 
+  $$ \ddot{\theta}=-\frac{a+g}{b}\sin\theta$$
+  and so the oscillations are of frequency $\sqrt{g+a/b}$ (and therefore period $2\pi\sqrt{b/(g+a)}$) for $\sin\theta\approx \theta$.
+  Such a pendulum would have lower period than one subject only to $g$.
+  \item Here the equations of motion come out much the same except $a\to -a$ and so we arrive at
+  $$\ddot{\theta}=-\frac{g-a}{b}\sin\theta$$
+  and have oscillations of period $2\pi\sqrt{b/(g-a)}$. This will yield a complex number for $a>g$. I'm not sure what happens there.
+  For $a<g$, the period is larger than that for a pendulum accelerating only under gravity. If $a=g$ the period is infinite and
+  the frequency is zero and so the pendulum moves in a circle.
+\end{enumerate}
+\end{soln}
+\end{document}

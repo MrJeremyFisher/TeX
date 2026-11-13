@@ -140,7 +140,7 @@
           The combined system of these particles is allowed to have energies corresponding to any sum of the individual particle energies.
           Defining the partition function as usual then this looks like
           $$Z_{tot}=\sum_i\sum_je^{-(\beta_i+\alpha_j)/k_BT}.$$
-          We can write out all of these terms, there are $3\cdot \binom{3}{1}=9$ terms, three groups where we choose one $\beta$ and then select all $\alpha$s,
+          We can write out all of these terms, there are $3\cdot \binom{3}{1}=9$ (three times choosing one particle to have a fixed energy) terms, three groups where we choose one $\beta$ and then select all $\alpha$s,
           \begin{align*}
             Z_{tot} & =e^{-(\beta_1+\alpha_1)/k_BT}+e^{-(\beta_1+\alpha_2)/k_BT}+e^{-(\beta_1+\alpha_3)/k_BT}       \\
                     & \quad+e^{-(\beta_2+\alpha_1)/k_BT}+e^{-(\beta_2+\alpha_2)/k_BT}+e^{-(\beta_2+\alpha_3)/k_BT}  \\
@@ -165,12 +165,14 @@
           Like before, this will have nine terms. However, since $\epsilon_i$ could be the same as $\epsilon_j$, not all of the terms are unique.
           Writing them all out we see that
           \begin{align*}
-            Z_{tot} & =e^{-(\epsilon_1+\epsilon_1)/k_BT}+e^{-(\epsilon_1+\epsilon_2)/k_BT}+e^{-(\epsilon_1+\epsilon_3)/k_BT}         \\
-                    & \quad+e^{-(\epsilon_2+\epsilon_1)/k_BT}+e^{-(\epsilon_2+\epsilon_2)/k_BT}+e^{-(\epsilon_2+\epsilon_3)/k_BT}    \\
-                    & \quad+e^{-(\epsilon_3+\epsilon_1)/k_BT}+e^{-(\epsilon_3+\epsilon_2)/k_BT}+e^{-(\epsilon_3+\epsilon_3)/k_BT}    \\
-                    & =e^{-2\epsilon_1/k_BT}+e^{-2\epsilon_2/k_BT}+e^{-2\epsilon_3/k_BT}                                             \\
-                    & \quad+2e^{-(\epsilon_1+\epsilon_2)/k_BT}+2e^{-(\epsilon_1+\epsilon_3)/k_BT}+2e^{-(\epsilon_2+\epsilon_3)/k_BT}
+            Z_{tot} & =e^{-(\epsilon_1+\epsilon_1)/k_BT}+e^{-(\epsilon_1+\epsilon_2)/k_BT}+e^{-(\epsilon_1+\epsilon_3)/k_BT}          \\
+                    & \quad+e^{-(\epsilon_2+\epsilon_1)/k_BT}+e^{-(\epsilon_2+\epsilon_2)/k_BT}+e^{-(\epsilon_2+\epsilon_3)/k_BT}     \\
+                    & \quad+e^{-(\epsilon_3+\epsilon_1)/k_BT}+e^{-(\epsilon_3+\epsilon_2)/k_BT}+e^{-(\epsilon_3+\epsilon_3)/k_BT}     \\
+                    & =e^{-2\epsilon_1/k_BT}+e^{-2\epsilon_2/k_BT}+e^{-2\epsilon_3/k_BT}                                              \\
+                    & \quad+2e^{-(\epsilon_1+\epsilon_2)/k_BT}+2e^{-(\epsilon_1+\epsilon_3)/k_BT}+2e^{-(\epsilon_2+\epsilon_3)/k_BT}.
           \end{align*}
+          I don't think we can apply the $Z_{tot}=(Z_1)^N/N!$ approximation here as we have only two particles and three energies and the
+          condition for that approximation is that the number of available energy levels is much larger than the number of particles.
   \end{enumerate}
 \end{soln}
 
@@ -180,10 +182,49 @@ Consider a classical (i.e. high temperature and/or low density) gas of $N$ indis
 non-interacting spin-1 particles, each of mass $m$, confined to a two-dimensional box of size
 $L^2$. What is the entropy at temperature $T$? Note that spin-1 particles have three possible
 spin states, which can be labeled $\uparrow$, $0$, and $\downarrow$. There is no applied magnetic field in this
-problem, so these spin states all have the same energy. You may define that spin energy to
-be zero.
+problem, so these spin states all have the same energy. You may define that spin energy to be zero.
 \end{problem}
 \begin{soln}
-
+  The partition function due to spin is $Z_s=3$ as we just add $e^0$ three times when we set the spin energy to zero.
+  The partition function due to the freedom to move about in the 2D box requires working out the partition function as we did in class
+  for the 3D case, but now considering that the energy is
+  $$E_{n_x,n_y}=\frac{\hbar^2\pi^2}{2mL^2}\left(n_x^2+n_y^2\right)$$
+  and hence
+  $$Z_{box}=\sum_{n_x,n_y=1}^{\infty}\exp(-\frac{\hbar^2\pi^2}{2mL^2k_BT}\left(n_x^2+n_y^2\right)).$$
+  As we reasoned in class the summand here as sufficiently large length scale and nice behaviour near $n_i=0$
+  as to be approximated by an integral
+  \begin{align*}
+    Z_{box} & \approx\int_0^\infty\int_0^\infty \exp(-\frac{\hbar^2\pi^2}{2mL^2k_BT}\left(n_x^2+n_y^2\right))dn_xdn_y                    \\
+            & =\int_0^\infty \exp(-\frac{\hbar^2\pi^2}{2mL^2k_BT}n_y^2)dn_y \int_0^\infty \exp(-\frac{\hbar^2\pi^2}{2mL^2k_BT}n_x^2)dn_x \\
+            & =\frac{1}{2}\sqrt{\frac{2mL^2k_BT\pi}{\hbar^2\pi^2}}\frac{1}{2}\sqrt{\frac{2mL^2k_BT\pi}{\hbar^2\pi^2}}                    \\
+            & =\frac{mk_BT}{2\hbar^2\pi}A
+  \end{align*}
+  where I've taken $A=L^2$ to be the area of the box. As before we call
+  $$n_Q=\frac{mk_BT}{2\hbar^2\pi}$$
+  and so $Z_{box}=n_QA$. The total partition function for a single particle is then
+  $$Z_{1}=Z_{s}Z_{box}=\frac{3mk_BTA}{2\hbar^2\pi}=3n_QA.$$
+  I think here we can use the approximation that $Z_N=Z_1^N/N!$ as the number of available energies due to the particles' freedom to
+  move around the box is much greater than $N$. So (under the belief),
+  $$Z_N=\left(\frac{3mk_BTA}{2\hbar^2\pi}\right)^N/N!.$$ The Helmholtz free energy is then
+  $$F=-k_BT\ln(Z_N)=-k_BT\ln(\left(\frac{3mk_BTA}{2\hbar^2\pi}\right)^N/N!)
+    =k_BT\left[N\ln(\frac{2\hbar^2\pi}{3mk_BTA})+\ln(N!)\right]$$
+  We can then apply the relation between $S$ and $F$,
+  \begin{align*}
+    S & =-\left.\frac{\partial F}{\partial T}\right)_{N,V}                        \\
+      & =-\frac{\partial }{\partial T}\left[k_BTN\ln(\frac{2\hbar^2\pi}{3mk_BTA})
+      +k_BT\ln(N!)
+    \right]                                                                       \\
+      & =-\left[Nk_B\left(\ln(\frac{2\pi \hbar^2}{3Ak_BmT})-1\right)
+      +k_B\ln(N!)
+    \right]                                                                       \\
+      & =Nk_B\ln(\frac{3Ak_BmT}{2\pi \hbar^2})+Nk_B
+    -k_B\ln(N!)
+  \end{align*}
+  to clean this up a bit we can use Sterling's approximation so that
+  $$S(T)\approx Nk_B\ln(\frac{3Ak_BmT}{2\pi \hbar^2})+Nk_B
+    -Nk_B\ln(N)+Nk_B=Nk_B\left[\ln(\frac{3k_Bm}{2\pi \hbar^2}\frac{AT}{N})+2\right]=Nk_B\left[\ln(T\frac{n_Q}{n})+2\right]$$
+  where I've called $N/A=n$ in trying to draw parallels with the work we did in class where we had $n=N/V$.
+  The $+2$ is a little strange to me, I'm not sure of its physical meaning. If it were something like $3/2$ or $5/2$ I might guess at degrees of 
+  freedom but just $2$ is a little weird.
 \end{soln}
 \end{document}
