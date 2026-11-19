@@ -1,0 +1,283 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,bm}
+\usepackage{xcolor}
+\usepackage{cancel}
+\usepackage{graphicx}
+\usepackage{changepage}
+\usepackage{circuitikz}
+\usepackage{pgfplots}
+\usepackage{minted}
+\usepackage{physics}
+\usepackage{tikz}
+\usepackage{chemformula}
+\usepackage{tikz-3dplot}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{siunitx}
+\usepackage{fontspec}
+\usepackage{relsize}
+\usepackage{subfig}
+\usepackage{todonotes}
+\usepackage{contour}
+\usepackage{pgffor}
+\usepackage{multicol, multirow, booktabs}
+\usepackage[breakable]{tcolorbox}
+\usepackage[inline]{enumitem}
+
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+\newtheorem{soln}{Solution}
+
+\pgfplotsset{compat=newest}
+\usetikzlibrary{lindenmayersystems}
+\usetikzlibrary{arrows}
+\usetikzlibrary{calc}
+\usetikzlibrary{positioning, fit}
+\usetikzlibrary{3d, perspective}
+\usetikzlibrary{math}
+\usetikzlibrary{fadings}
+\usetikzlibrary{angles,quotes} 
+\usetikzlibrary{decorations.markings}
+
+\definecolor{incolor}{HTML}{303F9F}
+\definecolor{outcolor}{HTML}{D84315}
+\definecolor{cellborder}{HTML}{CFCFCF}
+\definecolor{cellbackground}{HTML}{F7F7F7}
+\newcommand{\ui}{\hat{i}}
+\newcommand{\uj}{\hat{j}}
+\newcommand{\uk}{\hat{k}}
+\newcommand{\ux}{\hat{\mathbf{x}}}
+\newcommand{\uy}{\hat{\mathbf{y}}}
+\newcommand{\uz}{\hat{\mathbf{z}}}
+\newcommand{\uv}[1]{\hat{\bv{{#1}}}}
+\newcommand{\pr}[1]{{#1^\prime}}
+\newcommand{\pd}[2][]{{\frac{\partial^{#1}}{\partial {{#2}^{#1}}}}}
+\newcommand{\dif}[2][]{{\frac{d^{#1}}{d{{#2}^{#1}}}}}
+\newcommand{\grd}{\nabla}
+
+\pgfdeclarelayer{background}  
+\pgfsetlayers{background,main}
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+
+\makeatletter
+\newcommand{\boxspacing}{\kern\kvtcb@left@rule\kern\kvtcb@boxsep}
+\makeatother
+\newcommand{\prompt}[4]{
+    \ttfamily\llap{{\color{#2}[#3]:\hspace{3pt}#4}}\vspace{-\baselineskip}
+}
+
+\newcommand{\thevenin}[2]{
+  \begin{center}
+    \begin{circuitikz} \draw
+      (0,0) -- (2,0) to[battery1, l_=$V_{Th}\eq#1$] (2,2) 
+      to[resistor, l_=$R_{Th}\eq#2$] (0,2)
+      ;
+      \draw [o-] (-.07,2.079);
+      \draw [o-] (-.07,0.079);
+    \end{circuitikz}
+  \end{center}
+}
+
+\newcommand{\norton}[2]{
+  \begin{center}
+    \begin{circuitikz} \draw
+      (0,0) -- (3,0) to[american current source, l_=$I_{N}\eq#1$] (3,2) -- (0,2) (2,0)
+      to[resistor, l=$R_{N}\eq#2$] (2,2)
+      ;
+      \draw [o-] (-.07,2.079);
+      \draw [o-] (-.07,0.079);
+    \end{circuitikz}
+  \end{center}
+}
+
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Curl}{curl}
+\DeclareMathOperator{\sgn}{sgn}
+
+\newcommand{\highlight}[1]{\colorbox{yellow}{$\displaystyle #1$}}
+\newcommand{\ti}[1]{\widetilde{#1}}
+\renewcommand{\div}[1]{\bv{\nabla}\cdot #1}
+\renewcommand{\curl}[1]{\bv{\nabla}\times #1}
+
+\newfontface{\Kaufmann}{Kaufmann}
+\DeclareTextFontCommand{\kf}{\Kaufmann}
+\newcommand{\scriptr}{\fontsize{12pt}{12pt}\kf{r}\fontsize{10pt}{10pt}}
+
+\newfontface{\KaufmannB}{Kaufmann Bold}
+\DeclareTextFontCommand{\kfb}{\KaufmannB}
+\newcommand{\bscriptr}{\fontsize{12pt}{12pt}\kfb{r}\fontsize{10pt}{10pt}}
+\newcommand{\justif}[2]{&{#1}&\text{#2}}
+\newcommand{\bv}[1]{\bm{\mathrm{#1}}}
+
+\title{Physics 4140H: Assignment III}
+\author{Jeremy Favro (0805980) \\ Trent University, Peterborough, ON, Canada}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% PROBLEM 1
+\begin{problem} A particle of mass $m$ is attracted to a force center with the force of magnitude $k/r^2$. Use polar
+coordinates and find Hamilton's equations of motion.
+\end{problem}
+\begin{soln}
+  First note that the particle, since it is only experiencing a radial force, is constrained to move in a plane, reducing the degrees of freedom.
+  This means we need only write that $x=r\sin\theta\cos\phi$ and $y=r\sin\theta\sin\phi$ for fixed $\theta$. If we set the plane to be the
+  $xy$-plane, $\theta=\pi/2$ and $\sin\theta=1$. Then we can write
+  $\dot{x}=\dot{r}\cos\phi-r\dot{\phi}\sin\phi$ and $\dot{y}=\dot{r}\sin\phi+r\dot{\phi}\cos\phi$.
+  This gives
+  \begin{align*}
+    T & =\frac{1}{2}mv^2                                                                                                                \\
+      & =\frac{1}{2}m\left[\left(\dot{r}\cos\phi-r\dot{\phi}\sin\phi\right)^2+\left(\dot{r}\sin\phi+r\dot{\phi}\cos\phi\right)^2\right] \\
+      & =\frac{1}{2}m\left[\dot{r}^2\cos^2\phi+r^2\dot{\phi}^2\sin^2\phi-2r\dot{r}\dot{\phi}\cos\phi\sin\phi
+      +\dot{r}^2\sin^2\phi+r^2\dot{\phi}^2\cos^2\phi+2\dot{r}r\dot{\phi}\sin\phi\cos\phi
+    \right]                                                                                                                             \\
+      & =\frac{1}{2}m\left[\dot{r}^2+r^2\dot{\phi}^2\right].
+  \end{align*}
+  The potential energy can be defined by writing $-k/r^2\uv{r}=-\grad{U}$ and hence
+  $$U=k\int\frac{1}{r^2}dr=-\frac{k}{r}$$
+  where I've implicitly set $U(r=0)=0$. We then have
+  $$H=T+U=\frac{1}{2}m\left[\dot{r}^2+r^2\dot{\phi}^2\right]-\frac{k}{r}=\frac{1}{2m}\left[p_r^2+\frac{p_\phi^2}{r^2}\right]-\frac{k}{r}.$$
+  HEOM are
+  $$\dot{q}=\frac{\partial H}{\partial p},\quad \dot{p}=-\frac{\partial H}{\partial q}$$
+  which tell us that
+  $$\dot{r}=\frac{\partial H}{\partial p_r}=\frac{p_r}{m},$$
+  $$\dot{\phi}=\frac{\partial H}{\partial p_\phi}=\frac{p_\phi}{mr^2},$$
+  neither of which are particularly informative. Instead consider the position derivatives,
+  $$\dot{p}_r=-\frac{\partial H}{\partial r}=-\frac{p_\phi^2}{mr^3}-\frac{k}{r^2}$$
+  and
+  $$\dot{p}_\phi=-\frac{\partial H}{\partial \phi}=0$$
+  which is not surprising, as we know angular momentum is conserved in a central force field. The first equation gives us that
+  $$m\ddot{r}=-\frac{p_\phi^2}{mr^3}-\frac{k}{r^2}=-mr\dot{\phi}^2-\frac{k}{r^2}$$
+  which is nice enough, but the remaining $\phi$ term is a problem. If we further examine $\dot{p}_\phi=0$ we see that
+  $$\dot{p}_\phi=m\frac{d}{dt}(r^2\dot{\phi})=m\left[2r\dot{r}\dot{\phi}+r^2\ddot{\phi}\right] =0$$
+  so $2\dot{r}\dot{\phi}=-r\ddot{\phi}$\dots what to do??
+\end{soln}
+
+% PROBLEM 2
+\begin{problem}~
+\begin{enumerate}[label=(\roman*)]
+  \item Using Hamilton's method, derive an expression that describes the motion of a particle
+        executing simple harmonic motion. Use rectangular coordinates.
+  \item Extend the above problem for an anharmonic oscillator which has
+        $$U=\frac{1}{2}kx^2+\frac{1}{4}bx^4.$$
+\end{enumerate}
+\end{problem}
+\begin{soln}~
+  \begin{enumerate}[label=(\roman*)]
+    \item The kinetic energy of a particle undergoing one dimensional SHM is
+          $$T=\frac{1}{2}m\dot{x}^2.$$
+          The potential is just the spring potential,
+          $$U=\frac{1}{2}kx^2$$
+          for a spring with force described by $k$. The Hamiltonian is then
+          $$H=T+U=\frac{1}{2}m\dot{x}^2+\frac{1}{2}kx^2=\frac{1}{2m}p_x^2+\frac{1}{2}kx^2.$$
+          We then apply Hamilton's equations of motion and find that
+          $$\dot{p}_x=m\ddot{x}=-\frac{\partial H}{\partial x}=-kx$$
+          and
+          $$\dot{x}=\frac{\partial H}{\partial p_x}=\frac{p_x}{m}.$$
+          The second equation is not very useful, but the first is the usual SHM
+          oscillator ODE, $\ddot{x}=-kx/m$.
+    \item The kinetic energy of a particle in such an oscillator is identical to before
+          $$T=\frac{1}{2}m\dot{x}^2.$$
+          The potential is given,
+          $$U=\frac{1}{2}kx^2+\frac{1}{4}bx^4.$$ The Hamiltonian is then
+          $$H=T+U=\frac{1}{2}m\dot{x}^2+\frac{1}{2}kx^2+\frac{1}{4}bx^4.$$
+          We then apply Hamilton's equations of motion and find that
+          $$\dot{p}_x=m\ddot{x}=-\frac{\partial H}{\partial x}=-kx-bx^3$$
+          a more complex ODE,
+          $$\ddot{x}=-\frac{k}{m}x-\frac{b}{m}x^3.$$
+  \end{enumerate}
+\end{soln}
+
+% PROBLEM 3
+\begin{problem} Recall the discussion on Poisson brackets in the class. Show the following:
+\begin{enumerate}[label=(\alph*)]
+  \item $\dot{p}_j=[p_j,H]$
+  \item $[p_l , p_j ] = 0$
+  \item $[q_l,q_j ] = 0$
+  \item $[q_l,p_j ] = \delta_{lj}$
+  \item Show that any quantity that does not depend explicitly on the time and that commutes with the Hamiltonian is a constant of motion of
+        the system.
+\end{enumerate}
+\end{problem}
+\begin{soln}~
+  \begin{enumerate}[label=(\alph*)]
+    \item By definition of the Poisson bracket,
+          $$[p_j,H]=\sum_i\left(\frac{\partial p_j}{\partial q_i}\frac{\partial H}{\partial p_i}-\frac{\partial p_j}{\partial p_i}\frac{\partial H}{\partial q_i}\right).$$
+          We know that $\frac{\partial p_j}{\partial q_i}$ is always zero as momentum is independent of position, and that $\frac{\partial p_j}{\partial p_i}=\delta_{ij}$
+          as individual momenta are independent of oneanother. This causes the sum to collapse to the term where $i=j$ which is the term
+          $$[p_j,H]=-\frac{\partial H}{\partial q_j}$$
+          which is $\dot{p}_j$ from the definition of Hamilton's equations of motion.
+    \item Again from the definition
+          $$[p_l , p_j ]=\sum_i\left(\frac{\partial p_l}{\partial q_i}\frac{\partial p_j}{\partial p_i}-\frac{\partial p_l}{\partial p_i}\frac{\partial p_j}{\partial q_i}\right)$$
+          and as we said before, $p_k$ is not a function of any $q_i$ for any $k$ or $i$, so the momentum-by-position derivatives are all zero, meaning the sum is just a bunch
+          of zeroes and comes out to zero.
+    \item Here we make the same argument as above. The sum will contain, in every term, a derivative of $q_k$ with respect to $p_j$, which is zero for every
+          $k$ and $j$, meaning the sum comes out to zero.
+    \item By definition
+          $$[q_l,p_j ]=\sum_i\left(\frac{\partial q_l}{\partial q_i}\frac{\partial p_j}{\partial p_i}-\frac{\partial q_l}{\partial p_i}\frac{\partial p_j}{\partial q_i}\right).$$
+          The second term is always zero by the reasoning in (b) and (c), but the first term is only nonzero where $l=j=i$, when the derivatives are of equal index and they are just
+          1, i.e., they are an unscaled delta function on $l$ and $j$.
+    \item To analyze explicit dependence, consider the total derivative of a function $f(q_1,\dots, q_k, p_1,\dots,p_j)$,
+          \begin{equation}
+            \frac{d f}{dt}=\frac{\partial f}{\partial t}+\sum_i\left(\frac{\partial f}{\partial q_i}\dot{q}_i+\frac{\partial f}{\partial p_i}\dot{p}_i\right).
+            \label{eqn:total-derivative}
+          \end{equation}
+          HEOM tells us that 
+          $$\dot{q}_i=\frac{\partial H}{\partial p_i},\quad \dot{p}_i=-\frac{\partial H}{\partial q_i}$$
+          which we can substitute into \cref{eqn:total-derivative},
+          $$\frac{d f}{dt}=\frac{\partial f}{\partial t}+\sum_i\left(\frac{\partial f}{\partial q_i}\frac{\partial H}{\partial p_i}-\frac{\partial f}{\partial p_i}\frac{\partial H}{\partial q_i}\right)$$
+          which makes the sum into the definition of the Poisson bracket (or the commutator? This question asks about Poisson brackets which \emph{look} like commutators,
+          but aren't quite the same. Whatever.) of $f$ and $H$,
+          $$\frac{d f}{dt}=\frac{\partial f}{\partial t}+[f,H]$$
+          and if the function $f$ is not explicitly time dependent and is a constant of motion then $df/dt=\partial f/\partial t=0$ and 
+          $$[f,H]=0.$$
+  \end{enumerate}
+\end{soln}
+
+% PROBLEM 4
+\begin{problem}
+\begin{enumerate}[label=(\alph*)]
+  \item A spherical pendulum consists of a bob of mass $m$ attached to a weightless, extensionless rod
+        of length $\ell$. The end of the rod opposite the bob pivots freely (in all directions) about the fixed
+        point. Set up the Hamiltonian function in spherical coordinates.
+  \item Continued from (a): combine the term that depends on $p_\phi$ with the ordinary potential energy
+        term to define as effective potential. Discuss the behavior of the effective potential as a function
+        of $\theta$.
+\end{enumerate}
+\end{problem}
+\begin{soln}
+
+\end{soln}
+
+% PROBLEM 5
+\begin{problem}
+A particle of mass $m$ moves in one dimension under the influence of a force
+$F(x,t)=ke^{-t/\tau}/x^2$ where $k$ and $\tau$ are positive constants. Compute the Lagrangian and
+Hamiltonian functions. Compare the Hamiltonian and the total energy and discuss the
+conservation of energy for the system.
+\end{problem}
+\begin{soln}
+
+\end{soln}
+
+% PROBLEM 6
+\begin{problem}~
+\begin{enumerate}[label=(\alph*)]
+  \item Find the COM of a hemispherical shell of constant density and inner radius $r_1$ and outer
+        radius $r_2$.
+  \item The center of gravity of a system of particles is the point about which external
+        gravitational forces exert no net torque. For a
+        uniform gravitational force, show that the center of
+        gravity is identical to the COM for the system of
+        particles.
+  \item A model of water molecule \ch{H2O} is shown in the figure. Where is the center of mass?
+\end{enumerate}
+
+\end{problem}
+\begin{soln}
+
+\end{soln}
+\end{document}
