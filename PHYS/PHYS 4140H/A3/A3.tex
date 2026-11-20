@@ -151,9 +151,7 @@ coordinates and find Hamilton's equations of motion.
   $$\dot{p}_\phi=-\frac{\partial H}{\partial \phi}=0$$
   which is not surprising, as we know angular momentum is conserved in a central force field. The first equation gives us that
   $$m\ddot{r}=-\frac{p_\phi^2}{mr^3}-\frac{k}{r^2}=-mr\dot{\phi}^2-\frac{k}{r^2}$$
-  which is nice enough, but the remaining $\phi$ term is a problem. If we further examine $\dot{p}_\phi=0$ we see that
-  $$\dot{p}_\phi=m\frac{d}{dt}(r^2\dot{\phi})=m\left[2r\dot{r}\dot{\phi}+r^2\ddot{\phi}\right] =0$$
-  so $2\dot{r}\dot{\phi}=-r\ddot{\phi}$\dots what to do??
+  which is nice enough, but the remaining $\dot{\phi}$ term is worrying. I'm not sure how to deal with it, so I'm leaving it here.
 \end{soln}
 
 % PROBLEM 2
@@ -190,6 +188,7 @@ coordinates and find Hamilton's equations of motion.
           $$\ddot{x}=-\frac{k}{m}x-\frac{b}{m}x^3.$$
   \end{enumerate}
 \end{soln}
+\newpage
 
 % PROBLEM 3
 \begin{problem} Recall the discussion on Poisson brackets in the class. Show the following:
@@ -225,32 +224,71 @@ coordinates and find Hamilton's equations of motion.
             \frac{d f}{dt}=\frac{\partial f}{\partial t}+\sum_i\left(\frac{\partial f}{\partial q_i}\dot{q}_i+\frac{\partial f}{\partial p_i}\dot{p}_i\right).
             \label{eqn:total-derivative}
           \end{equation}
-          HEOM tells us that 
+          HEOM tells us that
           $$\dot{q}_i=\frac{\partial H}{\partial p_i},\quad \dot{p}_i=-\frac{\partial H}{\partial q_i}$$
           which we can substitute into \cref{eqn:total-derivative},
           $$\frac{d f}{dt}=\frac{\partial f}{\partial t}+\sum_i\left(\frac{\partial f}{\partial q_i}\frac{\partial H}{\partial p_i}-\frac{\partial f}{\partial p_i}\frac{\partial H}{\partial q_i}\right)$$
           which makes the sum into the definition of the Poisson bracket (or the commutator? This question asks about Poisson brackets which \emph{look} like commutators,
           but aren't quite the same. Whatever.) of $f$ and $H$,
           $$\frac{d f}{dt}=\frac{\partial f}{\partial t}+[f,H]$$
-          and if the function $f$ is not explicitly time dependent and is a constant of motion then $df/dt=\partial f/\partial t=0$ and 
+          and if the function $f$ is not explicitly time dependent and is a constant of motion then $df/dt=\partial f/\partial t=0$ and
           $$[f,H]=0.$$
   \end{enumerate}
 \end{soln}
 
 % PROBLEM 4
-\begin{problem}
+\begin{problem}~
 \begin{enumerate}[label=(\alph*)]
   \item A spherical pendulum consists of a bob of mass $m$ attached to a weightless, extensionless rod
         of length $\ell$. The end of the rod opposite the bob pivots freely (in all directions) about the fixed
         point. Set up the Hamiltonian function in spherical coordinates.
   \item Continued from (a): combine the term that depends on $p_\phi$ with the ordinary potential energy
-        term to define as effective potential. Discuss the behavior of the effective potential as a function
+        term to define an effective potential. Discuss the behavior of the effective potential as a function
         of $\theta$.
 \end{enumerate}
 \end{problem}
 \begin{soln}
-
+  \begin{enumerate}[label=(\alph*)]
+    \item The coordinates here are
+          \begin{align*}
+            x & =\ell\sin\theta\cos\phi \\
+            y & =\ell\sin\theta\sin\phi \\
+            z & =\ell\cos\theta
+          \end{align*}
+          and the time derivatives are then
+          \begin{align*}
+            \dot{x} & =\ell\left[\dot{\theta}\cos\theta\cos\phi-\dot{\phi}\sin\theta\sin\phi\right] \\
+            \dot{y} & =\ell\left[\dot{\theta}\cos\theta\sin\phi+\dot{\phi}\sin\theta\cos\phi\right] \\
+            \dot{z} & =-\ell\dot{\theta}\sin\theta
+          \end{align*}
+          The velocity (squared, for $T$) is then
+          \begin{align*}
+            v^2 & =\ell^2\left(
+            \left[\dot{\theta}\cos\theta\cos\phi-\dot{\phi}\sin\theta\sin\phi\right]^2
+            +\left[\dot{\theta}\cos\theta\sin\phi+\dot{\phi}\sin\theta\cos\phi\right]^2
+            +\dot{\theta}^2\sin^2\theta
+            \right)                                                                                                                                                       \\
+                & =\ell^2\left(\dot{\theta}^2\cos^2\theta\cos^2\phi-2\dot{\phi}\dot{\theta}\sin\theta\sin\phi\cos\theta\cos\phi+\dot{\phi}^2\sin^2\theta\sin^2\phi\right. \\
+                & \quad  +\dot{\theta}^2\cos^2\theta\sin^2\phi+2\dot{\phi}\dot{\theta}\cos\theta\sin\phi\sin\theta\cos\phi+\dot{\phi}^2\sin^2\theta\cos^2\phi             \\
+                & \quad  +\dot{\theta}^2\sin^2\theta \left.\right)                                                                                                        \\
+                & =\ell^2\left(
+            \dot{\theta}^2\cos^2\theta\cos^2\phi+\dot{\phi}^2\sin^2\theta\sin^2\phi
+            +\dot{\theta}^2\cos^2\theta\sin^2\phi+\dot{\phi}^2\sin^2\theta\cos^2\phi
+            +\dot{\theta}^2\sin^2\theta
+            \right)                                                                                                                                                       \\
+                & =\ell^2\left(\dot{\theta}^2+\dot{\phi}^2\sin^2\theta\right)
+          \end{align*}
+          wow! The potential is purely gravitational, $U=mgz=mg\ell\cos\theta$ and so
+          $$H=\frac{1}{2}m\ell^2\left(\dot{\theta}^2+\dot{\phi}^2\sin^2\theta\right)+mg\ell\cos\theta.$$
+          This sets a potential zero at $\theta=\pi/2$, when the pendulum is in the $xy$-plane.
+    \item We can rewrite the Hamiltonian found above in terms of momenta as
+          $$H=\frac{p_\theta^2}{2m\ell^2}+\frac{p_\phi^2}{2m\ell^2\sin^2\theta}+mg\ell\cos\theta$$
+          I'm not quite sure of the direction to head in here. Maybe
+          $$H=\frac{p_\theta^2}{2m\ell^2}+\frac{p_\phi^2+2m^2g\ell^3\cos\theta\sin^2\theta}{2m\ell^2\sin^2\theta}$$
+          if the second term is a ``potential'' then its dependence on $\theta$ is oscillatory?
+  \end{enumerate}
 \end{soln}
+\newpage
 
 % PROBLEM 5
 \begin{problem}
@@ -260,7 +298,17 @@ Hamiltonian functions. Compare the Hamiltonian and the total energy and discuss 
 conservation of energy for the system.
 \end{problem}
 \begin{soln}
-
+  We found the Lagrangian for such a system in the last problem set:
+  In one dimension the kinetic energy is simply $m\dot{x}^2/2$. The potential is
+  $$U=-\int F(x,t)dx=\frac{k}{x}e^{-t/\tau}$$
+  and so the Lagrangian is
+  $$L=T-U=\frac{1}{2}m\dot{x}^2-\frac{k}{x}e^{-t/\tau}.$$
+  The Hamiltonian is
+  $$H=T+U=\frac{1}{2}m\dot{x}^2+\frac{k}{x}e^{-t/\tau}=\frac{p_x^2}{2m}+\frac{k}{x}e^{-t/\tau}.$$
+  In class we proved that time-independent Lagrangians imply energy conservation and in that process that
+  $$H=L-\sum_j\dot{q}_j\frac{\partial T}{\partial \dot{q}_j}.$$
+  Here the potential is time dependent, and therefore so is the Lagrangian, meaning $H$ is not a constant in time (as can be seen by the time-dependent factor above).
+  The Hamiltonian \emph{is} the total energy by definition, but here it is not conserved.
 \end{soln}
 
 % PROBLEM 6
@@ -275,9 +323,37 @@ conservation of energy for the system.
         particles.
   \item A model of water molecule \ch{H2O} is shown in the figure. Where is the center of mass?
 \end{enumerate}
-
 \end{problem}
-\begin{soln}
-
+\begin{soln}~
+  \begin{enumerate}[label=(\alph*)]
+    \item For such a situation we consider the integral
+          $$M\bv{COM}=\int_0^{\pi/2} \int_0^{2\pi}\int_{r_1}^{r_2} (r\sin\theta\cos\phi, r\sin\theta\sin\phi, r\cos\theta)r^2\sin\theta\rho dr d\phi d\theta$$
+          where $\rho$ is a constant mass-density. We expect by symmetry that the azimuthal
+          integral in $\phi$ should come out to zero in the $\ux$ and $\uy$ directions,
+          and indeed it does since we are integrating trig functions over their entire period. The integral simplifies down to
+          $$M\bv{COM}=2\pi \int_0^{\pi/2}\int_{r_1}^{r_2} r^3\cos\theta\sin\theta\rho dr d\theta\uz=\frac{\pi \rho}{2} \left[r_2^4-r_1^4\right]\int_0^{\pi/2}\cos\theta\sin\theta d\theta\uz$$
+          where the last integral is easy with $u=\sin\theta\implies du=\cos\theta d\theta$ as a substitution, and comes out to $1/2$. This means
+          $$M\bv{COM}=\frac{\pi \rho}{4} \left[r_2^4-r_1^4\right]$$
+          now to find $M$,
+          $$M=\rho \int_0^{\pi/2} \int_0^{2\pi}\int_{r_1}^{r_2} r^2\sin\theta dr d\phi d\theta=\frac{2\pi \rho}{3}\left[r_2^3-r_1^3\right]$$
+          and so
+          $$\bv{COM}=\frac{\frac{\pi \rho}{4} \left[r_2^4-r_1^4\right]}{\frac{2\pi}{3}\left[r_2^3-r_1^3\right]}=\frac{3}{8}\frac{\left[r_2^4-r_1^4\right]}{\left[r_2^3-r_1^3\right]}$$
+          it makes me a little uncomfortable that this is totally independent of $\rho$, but the math works.
+    \item Suppose the center of gravity lies at $\bv{R}$, and each particle of mass $m_i$ at position $\bv{r}_i$. Then the net torque on the system due to gravity
+          is
+          $$\bv{\tau}=\sum_i\bv{\tau}_i=\sum_i \left[\bv{r}_i-\bv{R}\right]\times m_i\bv{g}$$
+          where I write it as $\bv{r}_i-\bv{R}$ because $\bv{r}_i$ is experiencing a torque at a distance $\bv{r}_i-\bv{R}$ from the
+          ``center of torque'' (center of gravity).
+          We can split up the two sums, and the second becomes just the total mass of all particles $M$,
+          $$\bv{\tau}=\left[\sum_i m_i\bv{r}_i\right]\times \bv{g}-M\bv{R}\times\bv{g}.$$
+          If the net torque is zero, as it is defined to be for the center of gravity,
+          $$\left[\sum_i m_i\bv{r}_i\right]\times \bv{g}-M\bv{R}\times\bv{g}\implies \sum_i m_i\bv{r}_i=M\bv{R}\implies \bv{R}=\frac{1}{M} \sum_i m_i\bv{r}_i$$
+          the left hand side is the definition of the center of mass, and $\bv{R}$ is what we said was the center of gravity, they are equal and so we are done.
+    \item Since water is symmetric about the $\ux$ axis in the figure, we should expect its center of mass to lie along that axis.
+          Call the mass of hydrogen $m_H$ and $m_O$ that of oxygen. Then the horizontal coordinate of the center of mass is
+          $$COM=\frac{1}{2m_H+m_O}\left[0\cdot m_O+2am_H\cos\qty{52}{\degree}\right]\approx \frac{1.23am_H}{2m_H+m_O}.$$
+          Looking up actual values for some of these constants, $m_H\approx \qty{1.008}{\dalton}$, $m_O\approx \qty{15.999}{\dalton}$,
+          $a\approx\qty{95}{\pico\meter}$ which works out to a center of mass $x$-coordinate of \qty{6.51e-3}{\nano\meter} to the right of the oxygen.
+  \end{enumerate}
 \end{soln}
 \end{document}
