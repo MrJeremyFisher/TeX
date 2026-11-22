@@ -164,8 +164,8 @@ $$\grad{\scriptr}=\frac{c\bscriptr}{c\scriptr-\bscriptr\cdot\bv{v}}.$$
   I'm not sure how to do this generally, i.e. purely using vector identities, since the gradient of a dot product quickly gets out of hand.
 
 
-  In the case of a moving charge, $\scriptr\neq \abs{\bv{r}-\bv{r}'}$. Recall we defined $t_r$, the retarded time as $t_r=t-\scriptr/c$ to be the time
-  at which an observer at $\bv{r}$ experiences a phenomena produced at $\bv{r}'$, across a distance $\bscriptr$. We can rearrange this to find that
+  In the case of a moving charge, $\scriptr\neq \abs{\bv{r}-\bv{r}'}$. Recall we defined $t_r$, the retarded time as $t_r=t-\scriptr/c$ to be, for an observer at $\bv{r}$, measuring at $t$
+  experiences a phenomena produced at $\bv{r}'$ at $t_r$, across a distance $\bscriptr$. We can rearrange this to find that
   $\scriptr=c(t-t_r)$. Since $t$, the ``proper time'', is independent of position, $\grad{\scriptr}=-c\grad{t_r}$. This seems a bit paradoxical, but to get the next expression
   we want to evaluate $\grad{t_r}$ which is
   $$\grad{t_r}=\grad{t-\frac{\scriptr}{c}}=-\frac{1}{c}\grad{\scriptr}.$$
@@ -304,23 +304,12 @@ of ($x=L/2$, $y=0$), as shown in the figure.
           In the figure above, the red line is the ``real'' line charge, if you could observe it with an infinite information speed. We want to know
           $\scriptr$, the distance between a point at $\ell$ on the line charge and the observer. Using cosine law because we have a SAS triangle,
           $$\scriptr=\sqrt{r^2+\ell^2+2r\ell\cos\theta}$$
-          so the observer sees the line charge, at each point along its length given by $\ell$, as it was a time given by
+          so the observer sees the line charge, at each point along its length given by $\ell$, as it was at a time given by
           $$t_r=t-\frac{\sqrt{r^2+\ell^2+2r\ell\cos\theta}}{c}$$
           when they observe at time $t$.
           Note that $\theta=\omega t$ and so the right side is entirely an expression of $t$ and $\ell$.
-          % \begin{figure}[h]
-          %   \begin{tikzpicture}
-          %     \begin{axis}[
-          %         width=\textwidth*0.9, height = 8cm,
-          %         xlabel={$t$ (s)},
-          %         xmin=0, xmax=6, ymin=-1, ymax=1
-          %       ]
-          %       \addplot[domain=0:6, samples=200, color=red](\x,
-          %       {});
-          %     \end{axis}
-          %   \end{tikzpicture}
-          %   \caption{TE coefficients. Solid lines are $r$ and $t$, dashed are $R$ and $T$.}
-          % \end{figure}
+          The real line charge is given by $y=-\tan(\omega t)x$, but the observer sees $y_r=-\tan(\omega t_r)x$.
+
     \item Comment on the (linear??) charge distribution that contributes to $V(t')$. Is the charge density (or total effective charge) the same as that of a
           straight line of charge? Is the charge density seen by $P_1$ uniform?
   \end{enumerate}
