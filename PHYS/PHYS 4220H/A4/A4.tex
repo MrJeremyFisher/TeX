@@ -17,7 +17,7 @@
 \usepackage{siunitx}
 \usepackage{fontspec}
 \usepackage{relsize}
-\usepackage{subfig}
+\usepackage{subcaption}
 \usepackage{todonotes}
 \usepackage{contour}
 \usepackage{multicol, multirow, booktabs}
@@ -33,6 +33,7 @@
 \usetikzlibrary{arrows}
 \usetikzlibrary{calc}
 \usetikzlibrary{positioning, fit}
+\usetikzlibrary{spy,backgrounds}
 \usetikzlibrary{3d, perspective}
 \usetikzlibrary{math}
 \usetikzlibrary{fadings}
@@ -308,10 +309,56 @@ of ($x=L/2$, $y=0$), as shown in the figure.
           $$t_r=t-\frac{\sqrt{r^2+\ell^2+2r\ell\cos\theta}}{c}$$
           when they observe at time $t$.
           Note that $\theta=\omega t$ and so the right side is entirely an expression of $t$ and $\ell$.
-          The real line charge is given by $y=-\tan(\omega t)x$, but the observer sees $y_r=-\tan(\omega t_r)x$.
+          \begin{figure}[h]
+            \centering
+            \begin{subfigure}[t]{0.49\textwidth}
+              \scalebox{0.75}{\input{helicoid.pgf}}
+              \caption{Time-sliced (vertically) plot of the real (red) and observed (green) ``line'' charge.}
+              \label{fig:1a}
+            \end{subfigure}%
+            ~
+            \begin{subfigure}[t]{0.49\textwidth}
+              \begin{tikzpicture}[spy using outlines={circle, magnification=4, size=2cm, connect spies}]
+                \def\ctime{0}
+                \def\sol{300000000}
+                \def\LEN{0.075}
+                \def\op{2*\LEN}
+                \def\omeg{8*\sol/3}
 
-    \item Comment on the (linear??) charge distribution that contributes to $V(t')$. Is the charge density (or total effective charge) the same as that of a
-          straight line of charge? Is the charge density seen by $P_1$ uniform?
+                \begin{axis}[
+                    % width=\textwidth*0.9, height = 8cm,
+                    ylabel={$y$ ($\unit{\meter}$)},
+                    xlabel={$x$ ($\unit{\meter}$)},
+                    xmin={-\LEN}, xmax={\LEN}, ymin={-\LEN}, ymax={\LEN},
+                    xtick distance={0.02},
+                    ytick distance={0.02},
+                  ]
+                  \begin{scope}
+                    \clip (0, 0) circle ({\LEN/2});
+                    \addplot[domain={-\LEN/2}:{\LEN/2}, samples=100, color=red](\x,{(-tan(\omeg*\ctime*(180/3.14159)))*\x});
+                    \addplot[domain={-\LEN/2}:{\LEN/2}, samples=100, color=green]
+                    (\x,{(-tan(\omeg*(\ctime-(sqrt(\op^2+\x^2+2*\x*\op*cos(\omeg*\ctime*(180/3.14159)))/\sol))*180/3.14159))*\x})
+                    coordinate (A);
+                  \end{scope}
+                \end{axis}
+
+                % \spy[black,size=2cm] on (A) in node[] at (5,4.5);
+              \end{tikzpicture}
+              \caption{Extreme bending when $t=0$. Real line is in red, observed in green.}
+              \label{fig:1b}
+            \end{subfigure}
+            \label{fig:1}
+          \end{figure}
+          \Cref{fig:1a} shows the rotation of the real line (in red) and what the observer sees, in green. The vertical axis is time-sliced so that
+          each vertical plane corresponds to a specific time, i.e. red and green lines in the same plane are at the ``same'' time. The green line is actually fairly
+          straight at most times, just lagging behind the real charge distribution. Only when the real line lies along the $x$-axis is there any extreme bending,
+          so when $-\tan(\omega t)\approx 0$ (since the tangent is the slope of the real line at time $t$) or when $\omega t \approx n\pi$ for $n\in\mathbb{Z}$.
+          \cref{fig:1b} shows how much this bending actually affects the shape of the line charge.
+    \item Definitely not always linear, though the extreme bending case in \cref{fig:1b} is only significant when the line is horizontal.
+          I think the total charge has to be conserved, but that the density may no longer be uniform. In thinking that I'm mentally making an analogy to bending
+          metal or something pliable, where the material will ``bunch up'' in the corners. Obviously the charge in the rod will want to redistribute
+          to make the charge density uniform again, but I think that due to the geometry it won't be able to. Final answer, though without any quantitative backup:
+          no, $P_1$ won't see a uniform charge distribution.
   \end{enumerate}
 \end{soln}
 \end{document}
