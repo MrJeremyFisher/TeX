@@ -118,7 +118,7 @@
 
 % PROBLEM 1
 \begin{problem}
-Determine which of the following series converge. Justify your answers
+Determine which of the following series converge. Justify your answers.
 \begin{multicols}{2}
   \begin{enumerate}[label=(\alph*)]
     \item $\displaystyle\sum_{n\in\mathbb{N}} \frac{2n^2+1}{3n^2-n}$
@@ -130,7 +130,33 @@ Determine which of the following series converge. Justify your answers
   \end{enumerate}
 \end{multicols}
 \end{problem}
-\begin{soln}
+\begin{soln}~
+  \begin{enumerate}[label=(\alph*)]
+    \item Consider
+          $$\lim_{n\to\infty} \frac{2n^2+1}{3n^2-n}=\lim_{n\to\infty}\frac{2+\frac{1}{n^2}}{3-\frac{1}{n}}=2/3\neq0$$
+          and so the series diverges by the divergence test, since its terms do not limit to zero.
+    \item Ratio test:
+          \begin{align*}
+             & \lim_{n\to\infty}\abs{\frac{(n+1)^4}{3^{n+1}}\cdot\frac{3^n}{n^4}}
+             & =\frac{1}{3}\lim_{n\to\infty}\frac{(n+1)^4}{n^4}                                                  \\
+             & =\frac{1}{3}\lim_{n\to\infty}\left[\frac{n^4+4n^3+6n^2+4n+1}{n^4}\right]                          \\
+             & =\frac{1}{3}\lim_{n\to\infty}\left[1+\frac{4}{n}+\frac{6}{n^2}+\frac{4}{n^3}+\frac{1}{n^4}\right] \\
+             & =\frac{1}{3}<1
+          \end{align*}
+          so the series converges by the ratio test.
+    \item $\displaystyle\sum_{n\in\mathbb{N}} \frac{\sqrt{n}}{n+5}$
+    \item $\displaystyle\sum_{n\in\mathbb{N}} ne^{-n^2}$
+    \item Recall that $\ln(a)+\ln(b)=\ln(ab)$ so
+          $$\sum_{n\in\mathbb{N}} \ln(\frac{n+1}{n})=\lim_{n\to\infty}\ln(\left[1+\frac{1}{n}\right]^n)=\ln(e)=1$$
+          so the series converges to 1, since $\lim_{n\to\infty}(1+1/n)^n$ is how we define $e$.
+    \item Ratio test, consider
+          $$\lim_{n\to\infty} \abs{\frac{(3(n+1))!}{((n+1)!)^3}\cdot\frac{(n!)^3}{(3n)!}}.$$
+          Note that $$(3(n+1))!=3(n+1)\cdot3n\cdot3(n-1)\cdot\dots=3(n+1)\cdot(3n)!$$ and
+          $$(n+1)!=(n+1)\cdot n!$$ so $$(3(n+1))!/(3n)!=3(n+1)$$ and $$(n!)^3/((n+1)!)^3=(n+1)^{-3}$$
+          and hence
+          $$\lim_{n\to\infty} \abs{\frac{(3(n+1))!}{((n+1)!)^3}\cdot\frac{(n!)^3}{(3n)!}}=\lim_{n\to\infty}\abs{\frac{3}{(n+1)^{2}}}=0,$$
+          since we can expand out the binomial and divide through by $n^2$.
+  \end{enumerate}
 \end{soln}
 
 % PROBLEM 2
@@ -148,7 +174,20 @@ Determine which of the following series converge. Justify your answers
         produces a convergent series $\sum b_n$.
 \end{enumerate}
 \end{problem}
-\begin{soln}
+\begin{soln}~
+  \begin{enumerate}[label=(\alph*)]
+    \item For a finite number of terms we can write the partial sums as
+          $$s_n=\sum_{k=1}^{n}(-1)^{n+1}.$$
+          The limit of these partial sums is undefined as, depending on whether $n$ is even or odd, the series will either converge to $1$
+          or zero, since all the terms will either cancel, or one term will be left over. Since the limit of the partial sums does not converge, the
+          series itself will not converge.
+    \item I worked out the series
+          $$1-1+2-2+3-3+4-4+\dots$$
+          which diverges as the sequence of its partial sums looks like $1,0,2,0,3,0,4,\dots$ which is both not convergent in the limit $n\to\infty$ and
+          unbounded. If we bracket each pair of numbers,
+          $$(1-1)+(2-2)+(3-3)+(4-4)+\dots=0+0+\dots$$
+          which is certainly convergent, it is just a series of zeroes.
+  \end{enumerate}
 \end{soln}
 
 % PROBLEM 3
@@ -172,11 +211,11 @@ where two consecutive positive terms are followed by a negative term.
         value. Determine this value using the following steps:
         \begin{enumerate}[label=(\roman*)]
           \item Let $S_{3n}$ be the partial sum of the first $n$ groups of three terms:
-                $$S_{3n}=\left(1+\frac{1}{3}-\frac{1}{2}\right)+(\frac{1}{5}+\frac{1}{7}-\frac{1}{4})+\dots+\left(\frac{1}{4n-3}+\frac{1}{4n-1}-\frac{1}{2n}\right).$$
+                $$S_{3n}=\left(1+\frac{1}{3}-\frac{1}{2}\right)+\left(\frac{1}{5}+\frac{1}{7}-\frac{1}{4}\right)+\dots+\left(\frac{1}{4n-3}+\frac{1}{4n-1}-\frac{1}{2n}\right).$$
           \item Using $\frac{1}{2k}=\frac{1}{4k}+\frac{1}{4k}$, rewrite each negative fraction as two halves:
-                $$S_{3n}=\left(1+\frac{1}{3}-\frac{1}{4}-\frac{1}{4}\right)+(\frac{1}{5}+\frac{1}{7}-\frac{1}{8}-\frac{1}{8})+\dots+\left(\frac{1}{4n-3}+\frac{1}{4n-1}-\frac{1}{4n}-\frac{1}{4n}\right).$$
-          \item Regroup all terms into two known series by adding and subtracting the missing even-
-                denominator terms, we split $S_{3n}$ into two distinct parts, A and B.
+                $$S_{3n}=\left(1+\frac{1}{3}-\frac{1}{4}-\frac{1}{4}\right)+\left(\frac{1}{5}+\frac{1}{7}-\frac{1}{8}-\frac{1}{8}\right)+\dots+\left(\frac{1}{4n-3}+\frac{1}{4n-1}-\frac{1}{4n}-\frac{1}{4n}\right).$$
+          \item Regroup all terms into two known series by adding and subtracting the missing even
+                denominator terms, splitting $S_{3n}$ into two distinct parts, A and B.
           \item Take the limit to compute the sum of the series.
         \end{enumerate}
   \item Give an example of a series which is absolutely convergent and an example of a series which is
@@ -193,13 +232,47 @@ where two consecutive positive terms are followed by a negative term.
         justify your answer.
         \begin{center}
           \begin{enumerate*}
-          \item $\displaystyle \sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}$\qquad~
-          \item $\displaystyle \sum_{n=1}^\infty\frac{(-1)^{n+1}}{\sqrt{n}}$\qquad~
-          \item $\displaystyle \sum_{n=1}^\infty \frac{\sin(n)}{n^3}$
-        \end{enumerate*}
+            \item $\displaystyle \sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}$\qquad~
+            \item $\displaystyle \sum_{n=1}^\infty\frac{(-1)^{n+1}}{\sqrt{n}}$\qquad~
+            \item $\displaystyle \sum_{n=1}^\infty \frac{\sin(n)}{n^3}$
+          \end{enumerate*}
         \end{center}
 \end{enumerate}
 \end{problem}
-\begin{soln}
+\begin{soln}~
+  \begin{enumerate}[label=(\alph*)]
+    \item We start with, as suggested,
+          $$S_{3n}=\left(1+\frac{1}{3}-\frac{1}{4}-\frac{1}{4}\right)+\left(\frac{1}{5}+\frac{1}{7}-\frac{1}{8}-\frac{1}{8}\right)+\dots+\left(\frac{1}{4n-3}+\frac{1}{4n-1}-\frac{1}{4n}-\frac{1}{4n}\right).$$
+          If we add and subtract the ``missing'' terms as suggested we do not change the sequence overall (since we are adding zeroes),
+          \begin{align*}
+            S_{3n} & =\left(1-\frac{1}{2}+\frac{1}{2}+\frac{1}{3}-\frac{1}{4}-\frac{1}{4}\right)                                    \\
+                   & \quad+\left(\frac{1}{5}-\frac{1}{6}+\frac{1}{6}+\frac{1}{7}-\frac{1}{8}-\frac{1}{8}\right)                     \\
+                   & \quad+\dots+\left(\frac{1}{4n-3}-\frac{1}{4n-2}+\frac{1}{4n-2}+\frac{1}{4n-1}-\frac{1}{4n}-\frac{1}{4n}\right)
+          \end{align*}
+          which we can rearrange as
+          \begin{align*}
+            S_{3n} & =\left(1-\frac{1}{2}+\frac{1}{3}-\frac{1}{4}+\frac{1}{5}-\frac{1}{6}+\frac{1}{7}-\frac{1}{8}+\dots+\frac{1}{4n-3}-\frac{1}{4n-2}+\frac{1}{4n-1}-\frac{1}{4n}\right) \\
+                   & \quad+\left(\frac{1}{2}-\frac{1}{4}+\frac{1}{6}-\frac{1}{8}+\dots+\frac{1}{4n-2}-\frac{1}{4n}\right)                                                                \\
+                   & =\sum_{k=1}^{4n}\frac{(-1)^{k+1}}{k}+\sum_{k=1}^{4n}\frac{(-1)^{k+1}}{2k}.
+          \end{align*}
+          The first will limit to $\ln 2$ as given above. The second, being half of the first, will limit to $\frac{1}{2}\ln(2)=\ln(\sqrt{2})$
+          and so their sum,
+          $$\lim S_{3n}=\ln(2)+\ln(\sqrt{2})=\ln(2\sqrt{2}).$$
+    \item An absolutely convergent series:
+          $$\sum_{n=1}^{\infty}\frac{1}{n!}$$
+          which I chose because the ratio test is my favourite, converges absolutely by the ratio test since
+          $$\lim_{n\to\infty}\abs{\frac{n!}{(n+1)!}}=\lim_{n\to\infty}\frac{1}{n+1}=0<1.$$
+          A series which converges, but not absolutely, to be cheap, is the $\ln(2)$ series above. \todo{Prove this, I want to use Taylor series, is that allowed?}
+    \item ~ \begin{enumerate}
+            \item No, since the series is absolutely convergent by the $p$-test (since the absolute value of the terms is $1/n^2$), Dirichlet's Rearrangement Theorem (DRT), as given above
+                  says that this series cannot be rearranged to converge to something else.
+            \item Since $1/\sqrt{n}$ is both monotonic and limits to zero, by the alternating series test the series converges. It, however, does
+                  not converge absolutely as $\sum 1/\sqrt{n}$ fails the p-test. This means that the Riemann Series Theore (RST), as given above
+                  guarantees that we can rearrange the series to converge to something else.
+            \item Since $\sin(n)$ is bounded between $\pm 1$, $\sin(n)/n^3$ is bounded between $\pm1/n^3$. Both of these converge by the p-test, so the series converges.
+                  Wrapping the summand in absolute value bars simply removes the lower bound, but the series is still bounded above by $1/n^3$ which still converges by the p-test,
+                  hence, since the series converges and does so absolutely, DRT says we cannot rearrange it to converge to something else.
+          \end{enumerate}
+  \end{enumerate}
 \end{soln}
 \end{document}
