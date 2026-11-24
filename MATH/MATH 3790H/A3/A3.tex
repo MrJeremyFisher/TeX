@@ -144,8 +144,34 @@ Determine which of the following series converge. Justify your answers.
              & =\frac{1}{3}<1
           \end{align*}
           so the series converges by the ratio test.
-    \item $\displaystyle\sum_{n\in\mathbb{N}} \frac{\sqrt{n}}{n+5}$
-    \item $\displaystyle\sum_{n\in\mathbb{N}} ne^{-n^2}$
+    \item Here we consider the limit comparison test. We take $$a_n=\frac{\sqrt{n}}{n+5}$$ and $$b_n=\frac{1}{\sqrt{n}}.$$
+          Then consider
+          $$\lim_{n\to\infty}\frac{\frac{\sqrt{n}}{n+5}}{\frac{1}{\sqrt{n}}}=\lim_{n\to\infty}\frac{n}{n+5}=1.$$
+          By the limit comparison test then, since the limit exists and is finite, $a_n$ converges iff $b_n$ does.
+          $b_n$ fails to converge by the p-test, and so $a_n$ must diverge.
+    \item Ratio test:
+          $$\lim_{n\to\infty}\abs{\frac{(n+1)e^{-(n+1)^2}}{ne^{-n^2}}}=\lim_{n\to\infty}\left[1+\frac{1}{n}\right]e^{-n^2-2n-1+n^2}$$
+          where I combined the exponentials using exponent laws and expanded the first binomial. Cancelling terms we get
+          $$\lim_{n\to\infty}\left[1+\frac{1}{n}\right]e^{-(2n+1)}.$$
+          The first term limits to 1, since $1/n\to 0$. The second I know in my soul will go to zero. I can justify this by saying there does
+          not exist an $n\in\mathbb{N}$ such that $e^{-n}<0$, hence the exponential is strictly positive. To prove the limit of the exponential
+          consider the $\epsilon-N$ definition (if for each $\epsilon>0$, there exists an $N$ such that $n>N\implies \abs{s_n-L}<\epsilon$, then $\lim_{n\to\infty}s_n=L$) with
+          $$\abs{e^{-(2n+1)}}=e^{-(2n+1)}<\epsilon.$$
+          Then
+          $$n>\ln(\frac{1}{\sqrt{e\epsilon}}).$$
+          Now, take $N=\ln(\frac{1}{\sqrt{e\epsilon}})$. Then
+          $n>N\implies n>\ln(\frac{1}{\sqrt{e\epsilon}})$.
+          Using $\ln$ rules, $\ln(\frac{1}{k})=-\ln(k)=$, $\ln(a/b)=\ln(a)-\ln(b)$, $\ln(e)=1$, and $\ln(a^r)=r\ln(a)$
+          we pull out the square root to get
+          $$n>\frac{1}{2}\ln(\frac{1}{e\epsilon})$$
+          then multiply by two and pull out the $\ln(1/e)=-\ln(e)=-1$, and add it to both sides,
+          $$2n+1>\ln(\frac{1}{\epsilon})$$
+          then flip the argument of the $\ln$ and multiply by a negative on both sides,
+          $$-(2n+1)<\ln(\epsilon)$$
+          and finally exponentiate both sides,
+          $$e^{-(2n+1)}=\abs{e^{-(2n+1)}-0}<\epsilon$$
+          and hence $\lim_{n\to\infty}e^{-(2n+1)}=0$ by the $\epsilon-N$ definition of the limit.
+          This means that the limit we had above goes to zero and so by the ratio test, since $0<1$, the series converges.
     \item Recall that $\ln(a)+\ln(b)=\ln(ab)$ so
           $$\sum_{n\in\mathbb{N}} \ln(\frac{n+1}{n})=\lim_{n\to\infty}\ln(\left[1+\frac{1}{n}\right]^n)=\ln(e)=1$$
           so the series converges to 1, since $\lim_{n\to\infty}(1+1/n)^n$ is how we define $e$.
@@ -262,7 +288,23 @@ where two consecutive positive terms are followed by a negative term.
           $$\sum_{n=1}^{\infty}\frac{1}{n!}$$
           which I chose because the ratio test is my favourite, converges absolutely by the ratio test since
           $$\lim_{n\to\infty}\abs{\frac{n!}{(n+1)!}}=\lim_{n\to\infty}\frac{1}{n+1}=0<1.$$
-          A series which converges, but not absolutely, to be cheap, is the $\ln(2)$ series above. \todo{Prove this, I want to use Taylor series, is that allowed?}
+          A series which converges, but not absolutely, to be cheap, is the $\ln(2)$ series above. To prove this one,
+          even though we don't know what a derivative is yet (we also don't know what $\ln$ is!), I'll use Taylor series. Specifically,
+          I'll consider the Taylor series of $\ln(1+x)$, since I know it is
+          $$\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n!}(x)^n$$
+          since the derivatives of $\ln x$ look like $x^{-1}$, $-x^{-2}$, $2x^{-3}$ and the general Taylor series about $a$ is
+          $$\sum_{n=1}^\infty \frac{f^(n)(a)}{n!}(x-a)^n$$
+          where $f^(n)(a)$ denotes the $n$th derivative of $f$ evaluated at $x=a$. If we swap out the argument for $x+1$ and expand about $a=1$
+          we get the alternating harmonic series for $\ln(2)$. The other way I've seen this done, which I used to solve a problem in my electromagnetism course last year,
+          though I can't find the specific problem to give as an example, was to consider that the geometric series,
+          $$\sum_{n=0}^{\infty}(-1)^nt^n=\sum_{n=0}^{\infty}(-t)^n$$
+          which converges to $1/(1+t)$ for $\abs{t}<1$. We can integrate this to find that
+          $$\int_0^x\frac{1}{1+t}dt=\ln(1+x)$$
+          and hence integrating the series term-by-term (which I know is not always safe, I'm already doing Taylor series and integrals so I'll
+          also abuse my foreknowledge that you can only do this to uniformly convergent series) we get that
+          $$\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\dots$$
+          which for $x=1$ is the alternating harmonic series again, and so again we get it to converge to $\ln(2)$.
+          How you could go about this without Taylor series or other things (like integrals) I have no idea.
     \item ~ \begin{enumerate}
             \item No, since the series is absolutely convergent by the $p$-test (since the absolute value of the terms is $1/n^2$), Dirichlet's Rearrangement Theorem (DRT), as given above
                   says that this series cannot be rearranged to converge to something else.
