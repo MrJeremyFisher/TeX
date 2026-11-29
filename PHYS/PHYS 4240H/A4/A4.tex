@@ -118,6 +118,27 @@
 \maketitle
 
 % PROBLEM 1
+\begin{problem} Find the entrance angle of the incoming ray in Interactive Animation 13.5 such that this ray just travels
+four complete skip distances after its first internal reflection.
+\begin{enumerate}[label=(\alph*)]
+  \item What range of refractive indices must the cladding have to ensure this ray satisfactorily travels down
+        the fiber?
+  \item If this ray enters at $\theta_{max}$, what is the ratio of the total length traveled by this mode compared to that of
+        the on-axis mode for a fiber with length of many skip distances for this highest-order mode?
+\end{enumerate}
+\end{problem}
+\begin{soln}
+  \begin{enumerate}[label=(\alph*)]
+    \item The four skip distance travel is achievable at an angle around \qty{74}{\degree}. From the animation, we see that it needs to be
+          somewhere around $n<1.15$.
+    \item If the skipping ray travels over $N$ skip distances $L$, it will have traveled a total distance $N\sqrt{L^2+d^2}$
+    where $d$ is the fiber diameter. The axial ray will have simply traveled $NL$ and so the ratio is 
+    $$\sqrt{L^2+d^2}/L=1/\sin(\phi_C)$$
+    where $\phi_C$ is the critical angle, reasoned by forming the triangle created by the skipping mode.
+  \end{enumerate}
+\end{soln}
+
+% PROBLEM 2
 \begin{problem}[13.10]
 At a junction between two fibers, Fresnel reflections are caused by an air gap with refractive index $n_0$
 between the two cores, both of which have refractive index $n_1$.
@@ -156,7 +177,7 @@ between the two cores, both of which have refractive index $n_1$.
   \end{enumerate}
 \end{soln}
 
-% PROBLEM 2
+% PROBLEM 3
 \begin{problem}[13.20]
 Plot the refractive index profile for a GRIN fiber of core radius $\qty{50}{\micro\meter}$ and with $n_1=1.5$ and
 $\Delta_n=(n_1-n_2)/n_2=0.01$. Do this for a profile parameter $\alpha_p=2$ and for $\alpha_p=10$.
@@ -187,7 +208,7 @@ $\Delta_n=(n_1-n_2)/n_2=0.01$. Do this for a profile parameter $\alpha_p=2$ and 
 \end{soln}
 \newpage
 
-% PROBLEM 3
+% PROBLEM 4
 \begin{problem}[13.25]
 The waveguide dispersion is measured in a silica fiber at various wavelengths using laser diode sources with spectral width
 \qty{2}{\nano\meter}. The results are given in the table.
@@ -240,7 +261,7 @@ The waveguide dispersion is measured in a silica fiber at various wavelengths us
   \end{enumerate}
 \end{soln}
 
-% PROBLEM 4
+% PROBLEM 5
 \begin{problem}[IT13]
 Two identical \qty{50}{\kilo\meter} lengths of optical fiber, each with core diameter $d$ and attenuation coefficient
 $\qty{0.15}{\decibel\per\kilo\meter}$, point along the $z$-direction, with their ends joined in physical contact, although with
@@ -262,7 +283,10 @@ any reflection losses at the fiber joint.
           $$10^{-(0.15\cdot 5)}=10^{-3/4}\approx 0.18$$
           times its original intensity, so at the end of the fiber it has an intensity of approximately $\qty{16}{\micro\watt}$,
           answer (A).
-    \item Each fiber's profile end-on is described by (call $R=d/2$)
+    \item For reference, I realize I went way off the hint, I just initially thought to do this via integration
+          and, until I saw someone else do it way more simply via the geometric route, didn't reconsider.
+          After seeing the easy way it felt like cheating so I stuck with my horrible integrals. Enjoy:
+          Each fiber's profile end-on is described by (call $R=d/2$)
           $$(x-\frac{x_off}{2})^2+y^2=R^2$$
           and
           $$(x+\frac{x_off}{2})^2+y^2=R^2.$$
@@ -295,9 +319,62 @@ any reflection losses at the fiber joint.
           we get the area of the left-intersection,
           $$A_L=2\int_{(x_{off}/2)-R}^{0}\sqrt{R^2-x^2}dx$$
           where the doubling is to account for the symmetric area below the $x$-axis.
-    \item If $x_{off}=0.2d$ then what fraction of the cross-sectional area of the core of either fiber is the overlapped area
-          of the two fibers at the fiber joint?
-    \item If $x_{off}=0.2d$ then what signal power remains at the end of the second fiber?
+          The first step in actually evaluating this is to divide the argument through by $R$,
+          $$A_L=2R\int_{(x_{off}/2)-R}^{0}\sqrt{1-\left(\frac{x}{R}\right)^2}dx$$
+          so that we can make a $u$-substitution with $s=x/r\implies ds=dx/R$ so
+          $$A_L=2R^2\int_{(x_{off}/2R)-1}^{0}\sqrt{1-s^2}ds.$$
+          We can do the integral of $\sqrt{1-s^2}$ by parts with
+          $u=\sqrt{1-s^2}$ and $ds=dv$ so that $v=s$, $du=-s/\sqrt{1-s^2}$ and hence
+          $$A_L=2R^2\left[\eval{s\sqrt{1-s^2}}_{(x_{off}/2R)-1}^{0}+\int_{(x_{off}/2R)-1}^{0}\frac{s^2}{\sqrt{1-s^2}}ds\right]$$
+          and we can do the remaining integral by noting that
+          $$\int\frac{s^2}{\sqrt{1-s^2}}ds=-\int\frac{1-s^2}{\sqrt{1-s^2}}ds+\int_{(x_{off}/2R)-1}^{0}\frac{1}{\sqrt{1-s^2}}ds$$
+          and since $$\int\frac{1-s^2}{\sqrt{1-s^2}}ds=\int \sqrt{1-s^2}ds$$
+          we have that
+          $$A_L=2R^2\int_{(x_{off}/2R)-1}^{0}\sqrt{1-s^2}ds=
+            2R^2\left[\eval{s\sqrt{1-s^2}}_{(x_{off}/2R)-1}^{0}-\int_{(x_{off}/2R)-1}^{0}\sqrt{1-s^2}ds+\int_{(x_{off}/2R)-1}^{0}\frac{1}{\sqrt{1-s^2}}ds\right]$$
+          and hence
+          $$4R^2\int_{(x_{off}/2R)-1}^{0}\sqrt{1-s^2}ds=
+            2R^2\left[\eval{s\sqrt{1-s^2}}_{(x_{off}/2R)-1}^{0}+\int_{(x_{off}/2R)-1}^{0}\frac{1}{\sqrt{1-s^2}}ds\right].$$
+          Note at this point that $A_L=A_R$ so the integral above, being doubled, gives the entire area, $A$.
+          Finally the rightmost integral I pulled from my calculus cheat sheet, it's $\arcsin(s)$ so
+          $$A=2R^2\left[s\sqrt{1-s^2}+\arcsin(s)\right]_{(x_{off}/2R)-1}^{0}$$
+          which when evaluated comes out to
+          \begin{align*}
+            A & =-2R^2\left[\left((x_{off}/2R)-1\right)\sqrt{1-\left((x_{off}/2R)-1\right)^2}+\arcsin((x_{off}/2R)-1)\right] \\
+              & =\left(2R^2-Rx_{off}\right)\sqrt{1-\left(\frac{x_{off}}{2R}-1\right)^2}-2R^2\arcsin(\frac{x_{off}}{2R}-1)    \\
+              & =\left(2R^2-Rx_{off}\right)\sqrt{\frac{x_{off}}{R}-\frac{x_{off}^2}{4R^2}}-2R^2\arcsin(\frac{x_{off}}{2R}-1)
+          \end{align*}
+          We then have to rewrite in terms of $d=2R$ so
+          $$A=\frac{1}{2}\left(d^2-dx_{off}\right)\sqrt{\frac{2x_{off}}{d}-\frac{x_{off}^2}{d^2}}-\frac{d^2}{2}\arcsin(\frac{x_{off}}{d}-1)$$
+          now consider the triangle with sides $1$, $x$ and $\sqrt{1+x^2}$ (by pythagoras). To relate $\arctan$ and $\arcsin$ we note that
+          the angle opposite the $x$ side is given either by $\arcsin(\frac{x}{\sqrt{1+x^2}})$ \emph{or}, since we
+          know all the sides, $\arctan(\frac{x}{1})$. We can hence rewrite
+          $$\arcsin(\frac{x_{off}}{d}-1)=\arctan(\frac{\frac{x_{off}}{d}-1}{\sqrt{1-\left(\frac{x_{off}}{d}-1\right)^2}})$$
+          now since
+          $$\frac{\frac{x_{off}}{d}-1}{\sqrt{1-\left(\frac{x_{off}}{d}-1\right)^2}}=\frac{\frac{x_{off}}{d}-1}{\sqrt{\left(\frac{x_{off}}{d}\right)^2+2\frac{x_{off}}{d}}}$$
+          and if we multiply the top and bottom by $d$ we get
+          $$\frac{x_{off}-d}{\sqrt{x_{off}^2+2dx_{off}}}$$
+          so
+          \begin{align*}
+            A & =\frac{1}{2}\left(d^2-dx_{off}\right)\sqrt{\frac{2x_{off}}{d}-\frac{x_{off}^2}{d^2}}-\frac{d^2}{2}\arctan(\frac{x_{off}-d}{\sqrt{x_{off}^2+2dx_{off}}}) \\
+              & =\frac{1}{2}\left(d-x_{off}\right)\sqrt{2dx_{off}-x_{off}^2}-\frac{d^2}{2}\arctan(\frac{x_{off}-d}{\sqrt{x_{off}^2+2dx_{off}}})                         \\
+          \end{align*}
+          and at this point I don't know how to progress further. This looks like (E), and I checked that that is the correct answer, but even with
+          looking up the $\arctan$ identities online, I can't figure out how to transform this into (E). I imagine I did something wrong in the integration,
+          because I have the same issue with the other term, they're wrong in almost the same way.
+    \item We just evaluate the previous solution at $x_{off}=0.2d$,
+          $$A=\frac{d^2}{2}\arctan(\frac{\sqrt{d^2-(0.2d)^2}}{0.2d})-\frac{0.2d}{2}\sqrt{d^2-(0.2d)^2}$$
+          and the total area of a single fiber is $\pi d^2/4$ so
+          the fraction is
+          \begin{align*}
+            f & =\frac{\frac{d^2}{2}\arctan(\frac{\sqrt{d^2-(0.2d)^2}}{0.2d})-\frac{0.2d}{2}\sqrt{d^2-(0.2d)^2}}{\pi d^2/4} \\
+              & =\frac{2\arctan(\frac{\sqrt{1-(0.2)}}{0.2})-0.4\sqrt{1-(0.2)^2}}{\pi}                                       \\
+              & \approx 0.74,
+          \end{align*}
+          closest to (B).
+    \item Going out of the first fiber we had $0.18I$, we lose around $25\%$ due to the offset above,
+          then $0.18$ again through the intrinsic fiber losses over the length of the second fiber.
+          This amounts to an output power of $0.0243I$, which is $\qty{2.18}{\micro\watt}$, answer (D).
   \end{enumerate}
 \end{soln}
 \end{document}

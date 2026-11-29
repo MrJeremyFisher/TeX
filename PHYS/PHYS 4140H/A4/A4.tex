@@ -1,0 +1,398 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,bm}
+\usepackage{xcolor}
+\usepackage{cancel}
+\usepackage{graphicx}
+\usepackage{changepage}
+\usepackage{circuitikz}
+\usepackage{pgfplots}
+\usepackage{minted}
+\usepackage{physics}
+\usepackage{tikz}
+\usepackage{chemformula}
+\usepackage{tikz-3dplot}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{siunitx}
+\usepackage{fontspec}
+\usepackage{relsize}
+\usepackage{subfig}
+\usepackage{todonotes}
+\usepackage{contour}
+\usepackage{pgffor}
+\usepackage{multicol, multirow, booktabs}
+\usepackage[breakable]{tcolorbox}
+\usepackage[inline]{enumitem}
+
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+\newtheorem{soln}{Solution}
+
+\pgfplotsset{compat=newest}
+\usetikzlibrary{lindenmayersystems}
+\usetikzlibrary{arrows, shapes.symbols}
+\usetikzlibrary{calc}
+\usetikzlibrary{positioning, fit}
+\usetikzlibrary{3d, perspective}
+\usetikzlibrary{math}
+\usetikzlibrary{fadings}
+\usetikzlibrary{angles,quotes} 
+\usetikzlibrary{decorations.markings}
+
+\definecolor{incolor}{HTML}{303F9F}
+\definecolor{outcolor}{HTML}{D84315}
+\definecolor{cellborder}{HTML}{CFCFCF}
+\definecolor{cellbackground}{HTML}{F7F7F7}
+\newcommand{\ui}{\hat{i}}
+\newcommand{\uj}{\hat{j}}
+\newcommand{\uk}{\hat{k}}
+\newcommand{\ux}{\hat{\mathbf{x}}}
+\newcommand{\uy}{\hat{\mathbf{y}}}
+\newcommand{\uz}{\hat{\mathbf{z}}}
+\newcommand{\uv}[1]{\hat{\bv{{#1}}}}
+\newcommand{\pr}[1]{{#1^\prime}}
+\newcommand{\pd}[2][]{{\frac{\partial^{#1}}{\partial {{#2}^{#1}}}}}
+\newcommand{\dif}[2][]{{\frac{d^{#1}}{d{{#2}^{#1}}}}}
+\newcommand{\grd}{\nabla}
+
+\pgfdeclarelayer{background}  
+\pgfsetlayers{background,main}
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+
+\makeatletter
+\newcommand{\boxspacing}{\kern\kvtcb@left@rule\kern\kvtcb@boxsep}
+\makeatother
+\newcommand{\prompt}[4]{
+    \ttfamily\llap{{\color{#2}[#3]:\hspace{3pt}#4}}\vspace{-\baselineskip}
+}
+
+\newcommand{\thevenin}[2]{
+  \begin{center}
+    \begin{circuitikz} \draw
+      (0,0) -- (2,0) to[battery1, l_=$V_{Th}\eq#1$] (2,2) 
+      to[resistor, l_=$R_{Th}\eq#2$] (0,2)
+      ;
+      \draw [o-] (-.07,2.079);
+      \draw [o-] (-.07,0.079);
+    \end{circuitikz}
+  \end{center}
+}
+
+\newcommand{\norton}[2]{
+  \begin{center}
+    \begin{circuitikz} \draw
+      (0,0) -- (3,0) to[american current source, l_=$I_{N}\eq#1$] (3,2) -- (0,2) (2,0)
+      to[resistor, l=$R_{N}\eq#2$] (2,2)
+      ;
+      \draw [o-] (-.07,2.079);
+      \draw [o-] (-.07,0.079);
+    \end{circuitikz}
+  \end{center}
+}
+
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Curl}{curl}
+\DeclareMathOperator{\sgn}{sgn}
+
+\newcommand{\highlight}[1]{\colorbox{yellow}{$\displaystyle #1$}}
+\newcommand{\ti}[1]{\widetilde{#1}}
+\renewcommand{\div}[1]{\bv{\nabla}\cdot #1}
+\renewcommand{\curl}[1]{\bv{\nabla}\times #1}
+
+\newfontface{\Kaufmann}{Kaufmann}
+\DeclareTextFontCommand{\kf}{\Kaufmann}
+\newcommand{\scriptr}{\fontsize{12pt}{12pt}\kf{r}\fontsize{10pt}{10pt}}
+
+\newfontface{\KaufmannB}{Kaufmann Bold}
+\DeclareTextFontCommand{\kfb}{\KaufmannB}
+\newcommand{\bscriptr}{\fontsize{12pt}{12pt}\kfb{r}\fontsize{10pt}{10pt}}
+\newcommand{\justif}[2]{&{#1}&\text{#2}}
+\newcommand{\bv}[1]{\bm{\mathrm{#1}}}
+
+\title{Physics 4140H: Assignment IV}
+\author{Jeremy Favro (0805980) \\ Trent University, Peterborough, ON, Canada}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% PROBLEM 1
+\begin{problem}
+A projectile is fired at an angle of $\qty{45}{\degree}$ with initial kinetic
+energy $E_0$. At the top of its trajectory, the projectile explodes
+with additional energy $E_0$ into two fragments. One fragment of
+mass $m_1$ travels straight down. What is the velocity (magnitude
+and direction) of the second fragment of mass $m_2$ and the
+velocity of the first?
+\end{problem}
+\begin{soln} Here's my artistic rendition of the figure
+  \begin{center}
+    \begin{tikzpicture}
+      \def\L{2}
+
+      % Axes
+      \draw[->,thick] (-\L,0) -- (2*\L,0) node[right] {$y$};
+      \draw[->,thick] (0,-\L/4) -- (0,\L) node[above] {$z$};
+
+      % Arc
+      \draw[ultra thick, smooth, domain=0:\L] plot (\x, {-0.5*(\x-2*\L)*(\x)});
+
+
+      % m1
+      \draw[thick, -Latex] (\L, {-0.5*(\L-2*\L)*(\L)}) coordinate(E) -- +(0, {- \L/1.4}) node[right]{$m_1$, $\bv{v}_1$};
+
+      % m2
+      \draw[thick, -Latex] (E) -- (2*\L, {1.5*\L}) coordinate(A) node[right]{$m_2$, $\bv{v}_2$};
+      \draw[dashed] (E) -- +(\L, 0) coordinate(B);
+      \draw pic["$\theta$", draw=black, angle radius=40, angle eccentricity=1.1] {angle = B--E--A};
+
+      % POW!
+      \node at (E) [starburst, draw, minimum width=1cm, minimum height=1cm,black,fill=white,line width=1.5pt]{POW!};
+
+    \end{tikzpicture}
+  \end{center}
+  We are only given initial energy and launch angle and therefore must determine the launch velocity
+  via energy. The kinetic energy at launch is
+  $$E_0=\frac{1}{2}mv_0^2\implies v_0=\sqrt{\frac{2E_0}{m}}$$
+  and hence
+  $$v_{0y}=v_{0z}=v_0\cos\qty{45}{\degree}=\frac{v_0}{\sqrt{2}}=\sqrt{\frac{E_0}{m}}.$$
+  And hence the momentum at launch is
+  $$\bv{p}_0=m\sqrt{\frac{E_0}{m}}\uy=\sqrt{mE_0}\uy.$$
+  The momentum after the explosion for particles 1 and 2, with total mass $m=m_1+m_2$ is
+  $$\bv{p}_1=m_1v_1\uz$$
+  and
+  $$\bv{p}_2=m_2\left(v_{2y}\uy+v_{2z}\uz\right).$$
+  Conservation of momentum requires that
+  $$\sqrt{mE_0}=m_2v_{2y}\quad\text{and}\quad m_2v_{2z}=-m_1v_1.$$
+  Conservation of energy requires that
+  $$\frac{1}{2}E_0+E_0=\frac{1}{2}m_1v_1^2+\frac{1}{2}m_2(v_{2y}^2+v_{2z}^2)$$
+  where the left hand side is the initial kinetic energy, plus that added by the explosion
+  and I've implicitly cancelled the $mgz_{explosion}$ terms on either side as they would be equal.
+  We can rearrange the energy equation to obtain
+  \begin{equation}
+    3E_0=m_1v_1^2+m_2(v_{2y}^2+v_{2z}^2)
+    \label{eqn:3E0}
+  \end{equation}
+  and we can rewrite the momentum conservation equations to obtain relations between the velocities,
+  $$v_{2y}=\frac{\sqrt{mE_0}}{m_2}\quad\text{and}\quad -\frac{m_2}{m_1}v_{2z}=v_1$$
+  and hence, substituting these \cref{eqn:3E0},
+  $$3E_0=m_1\frac{m_2^2}{m_1^2}v_{2z}^2+m_2\left(\frac{mE_0}{m_2^2}+v_{2z}^2\right)$$
+  so
+  $$v_{2z}=\sqrt{\frac{E_0\left[3-\frac{m}{m_2}\right]}{\left[\frac{m_2^2}{m_1}+m_2\right]}}=\sqrt{\frac{E_0m_1\left[3m_2-m\right]}{m_2^2\left[m_2+m_1\right]}}
+    =\sqrt{\frac{E_0m_1\left[3m_2-m\right]}{m_2^2m}}
+  $$
+  plugging this back into the momentum equations yields
+  $$v_1=-\frac{1}{m_1}\sqrt{\frac{E_0m_1\left[3m_2-m\right]}{m}}.$$
+  The angle at which the second particle leaves is
+  $$
+    \theta=\arctan(\frac{v_{2z}}{v_{2y}})
+    =\arctan(\frac{\sqrt{\frac{E_0m_1\left[3m_2-m\right]}{m_2^2m}}}{\frac{\sqrt{mE_0}}{m_2}})
+    =\arctan(\sqrt{\frac{m_1\left[3m_2-m\right]}{m^2}}).
+  $$
+\end{soln}
+
+% PROBLEM 2
+\begin{problem}
+Astronaut Wolowitz (don't ask me in which world) wanders too far from space shuttle while
+fixing an ion beam gun on a satellite. To his amazement, he found the space shuttle was drifting
+away from him at \qty{2.5}{\meter\per\second}. Wolowitz and his gear weighed about \qty{100}{\kilo\gram}, which includes the
+pressurized tank of mass \qty{10}{\kilo\gram}. The tank has a gas of mass \qty{3}{\kilo\gram}, which can possibly propel him
+to the space shuttle after fixing the ion gun on a satellite. Note that the gas can escape with an
+exhaust velocity of \qty{100}{\meter\per\second} (this is one heck of a speed). Now the question is,
+\begin{enumerate}[label=(\roman*)]
+  \item Will Wolowitz reach the space shuttle before he runs out of the gas?
+  \item Given the friendly animosity of Penny
+        towards Wolowitz, if she plays a hand in reducing the mass of the gas to \qty{2}{\kilo\gram}, without Wolowitz
+        knowledge, would he be able to get back to the shuttle?
+  \item But Penny being Penny, a good
+        natured human, leaves him a note for survival. She prepares the note with help of Sheldon's
+        crash course on Adv. Classical Mech. (of course from Marion and Thornton\dots), which says
+        ``JETTISON-Rocket motion-Marion \& Thornton''. Wolowitz sees the note. It puts a smile on his
+        face. And he gets back to the shuttle, and you know how. What would be the speed with which
+        he must have jettisoned the empty tank in his original reference frame?
+\end{enumerate}
+\end{problem}
+\begin{soln}~
+  % \begin{center}
+  %   \begin{tikzpicture}
+  %     \def\L{2}
+
+  %     % Axes
+  %     \draw[->,thick] (-\L,0) -- (2*\L,0) node[right] {$y$};
+  %     \draw[->,thick] (0,-\L/4) -- (0,\L) node[above] {$z$};
+
+  %     % Arc
+  %     \draw[ultra thick, smooth, domain=0:\L] plot (\x, {-0.5*(\x-2*\L)*(\x)});
+
+
+  %     % m1
+  %     \draw[thick, -Latex] (\L, {-0.5*(\L-2*\L)*(\L)}) coordinate(E) -- +(0, {- \L/1.4}) node[right]{$m_1$, $\bv{v}_1$};
+
+  %     % m2
+  %     \draw[thick, -Latex] (E) -- (2*\L, {1.5*\L}) coordinate(A) node[right]{$m_2$, $\bv{v}_2$};
+  %     \draw[dashed] (E) -- +(\L, 0) coordinate(B);
+  %     \draw pic["$\theta$", draw=black, angle radius=40, angle eccentricity=1.1] {angle = B--E--A};
+
+  %     % POW!
+  %     \node at (E) [starburst, draw, minimum width=1cm, minimum height=1cm,black,fill=white,line width=1.5pt]{POW!};
+
+  %   \end{tikzpicture}
+  % \end{center}
+  \begin{enumerate}[label=(\roman*)]
+    \item Yes, this is a case of single-stage rocket motion,
+          $$\Delta v = 100\ln(\frac{m_i}{m_f})=100\ln(\frac{97}{100})\approx -\qty{3}{\meter\per\second}$$
+          an extra half \unit{\meter\per\second} is enough.
+    \item Since
+          $$\Delta v = 100\ln(\frac{m_i}{m_f})=100\ln(\frac{98}{100})\approx -\qty{2}{\meter\per\second}$$
+          no, since the shuttle is still moving away at a half \unit{\meter\per\second}.
+    \item If Wolowitz empties the tank at is now traveling at a speed of \qty{-0.5}{\meter\per\second} relative to the shuttle, conservation of
+          momentum tells us that by throwing the tank away from the shuttle,
+          $$(m_W+m_T)v_{iWT}=m_Wv_W+m_Tv_T$$
+          where $W$ and $T$ represent quantities associated with Walowitz and the tank respectively.
+          We rearrange and get that
+          $$v_T=\frac{(m_W+m_T)v_{iWT}-m_Wv_W}{m_T}=
+            \frac{(\qty{88}{\kilo\gram}+\qty{10}{\kilo\gram})\cdot(\qty{-0.5}{\meter\per\second})-\qty{88}{\kilo\gram}\cdot \qty{0}{\meter\per\second}}{\qty{7}{\kilo\gram}}
+            \approx \qty{-6.4}{\meter\per\second}
+          $$
+          so Wolowitz must throw the tank away from the shuttle at that speed. In the original reference frame this would
+          mean a throw of $\qty{-6.4}{\meter\per\second}-\qty{2.5}{\meter\per\second}=\qty{-8.9}{\meter\per\second}$.
+  \end{enumerate}
+\end{soln}
+
+% PROBLEM 3
+\begin{problem}
+A deuteron with a speed of $\qty{14.9}{\kilo\meter\per\second}$, collides elastically with a neutron at rest. Consider the
+mass of deuteron is twice that of neutron.
+\begin{enumerate}[label=(\alph*)]
+  \item If the deuteron is scattered at a LAB angle of \qty{10}{\degree},
+        what are the final speeds of the deuteron and neutron in the LAB frame? Your answer should
+        include
+        \begin{enumerate}[label=(\roman*)]
+          \item a clean diagram of the collision event,
+          \item KE and momentum conservation equations
+                and hence $v_1$ and $v_2$.
+        \end{enumerate}
+  \item What is the LAB scattering angle of neutron?
+\end{enumerate}
+\end{problem}
+\begin{soln}~
+  \begin{enumerate}[label=(\alph*)]
+    \item ~
+          \begin{center}
+            \begin{tikzpicture}
+              \def\L{2}
+
+              \node[] at (\L,\L) {Pre-collision};
+
+              % Axes
+              \draw[->,thick, dashed] (-\L,0) -- (2*\L,0) node[right] {$x$};
+              \draw[->,thick, dashed] (-\L/4,-\L/4) -- (-\L/4,\L) node[above] {$y$};
+
+
+              % m
+              \draw[fill=black] (\L, 0) circle (\L/16) node[above=\L/6]{$m$};
+              % \draw pic["$\theta$", draw=black, angle radius=40, angle eccentricity=1.1] {angle = B--E--A};
+
+
+              % 2m
+              \draw[fill=black] (0, 0) circle (\L/8) node[above=\L/6]{$2m$};
+              \draw[thick, -Latex] (0, 0) -- +(\L/2,0) node[midway, above]{$u_2$};
+
+
+              \def\angA{2*25}
+              \def\angB{2*10}
+
+              % ---------- POST COLLISION ----------
+
+              \tikzset{shift={(4*\L,0)}}
+
+              \node[] at (\L,\L) {Post-collision};
+
+              % Axes
+              \draw[->,thick, dashed] (-\L,0) -- (2*\L,0) coordinate(K) node[right] {$x$};
+              \draw[->,thick, dashed] (-\L/4,-\L/4) -- (-\L/4,\L) node[above] {$y$};
+
+              % m
+              \draw[fill=black] ({\L+(\L/2)*cos(\angA)}, {(\L/2)*sin(\angA)}) coordinate(M1) circle (\L/16) node[above=\L/6]{$m$};
+              \draw[thick, -Latex] (\L, 0) coordinate(C) -- ({\L+(\L/2-\L/16)*cos(\angA)}, {(\L/2-\L/16)*sin(\angA)}) node[midway, left]{$v_1$};
+              \draw pic["$\theta$", draw=black, angle radius=10, angle eccentricity=1.6] {angle = K--C--M1};
+
+              % 2m
+              \draw[fill=black] ({\L+(\L)*cos(\angB)}, {(\L)*sin(-\angB)}) coordinate(M2) circle (\L/8) node[below=\L/6]{$2m$};
+              \draw[thick, -Latex] (\L, 0) -- ({\L+(\L-\L/8)*cos(\angB)}, {(\L-\L/8)*sin(-\angB)}) node[midway, below]{$v_2$};
+              \draw pic["$\qty{10}{\degree}$", draw=black, angle radius=30, angle eccentricity=1.4] {angle = M2--C--K};
+
+            \end{tikzpicture}
+          \end{center}
+          The initial momentum of the system is (I'll say $\phi=\qty{10}{\degree}$)
+          $$\bv{p}_i=2mu_2\ux$$
+          and the momentum post-collision is
+          $$\bv{p}_f=\bv{p}_{2m}+\bv{p}_m$$
+          with
+          $$\bv{p}_{2m}=2m\left(v_2\cos\phi\ux+v_2\sin\phi\uy\right)$$
+          and
+          $$\bv{p}_{m}=m\left(v_1\cos\theta\ux+v_1\sin\theta\uy\right)$$
+          It is most useful here (after a lot of fiddling trying to get something independent of $\theta$, which we don't know) to state using conservation of momentum that
+          $$2\bv{u}_2=2\bv{v}_2+\bv{v}_1.$$
+          Conservation of energy gets us that
+          $$u_2^2=v_2^2+\frac{1}{2}v_1^2.$$
+          Taking the dot product $\bv{v}_1\cdot\bv{v}_1=v_2^2=2(u_2^2-v_2^2)$,
+          \begin{align*}
+            \bv{v}_1\cdot\bv{v}_1=v_2^2=2(u_2^2-v_2^2) & =4(\bv{u}_2-\bv{v}_2)^2                                                                                \\
+                                                       & =4\left[\bv{u}_2\cdot\bv{u}_2-\bv{u}_2\cdot\bv{v}_2-\bv{v}_2\cdot\bv{u}_2+\bv{v}_2\cdot\bv{v}_2\right] \\
+                                                       & =4\left[u_2^2-2u_2v_2\cos\phi+v_2^2\right]
+          \end{align*}
+          so
+          $$0=u_2^2-4u_2v_2\cos\phi+3v_2^2$$
+          which is quadratic in $v_2$ so we can solve it with
+          \begin{align*}
+            v_2 & =\frac{4u_2\cos\phi\pm\sqrt{\left(4u_2\cos\phi\right)^2-4\cdot 3\cdot u_2^2}}{2\cdot 3} \\
+                & =\left[\frac{2\cos\phi\pm \sqrt{4\cos^2\phi-3}}{3}\right]u_2.
+          \end{align*}
+          Then we have from conservation of energy that $v_1=\sqrt{2\left(u_2^2-v_2^2\right)}$
+          so
+          $$v_1=u_2\sqrt{2\left(1-\left[\frac{2\cos\phi\pm \sqrt{4\cos^2\phi-3}}{3}\right]^2\right)}.$$
+          Numerically these give two solutions, I'm not sure which to discard so I'll state both.
+          In the case we take the plus solution, $v_2\approx\qty{14.4}{\kilo\meter\per\second}$ and $v_1\approx\qty{5.2}{\kilo\meter\per\second}$.
+          In the case of the minus solution, $v_2\approx\qty{5.12}{\kilo\meter\per\second}$ and $v_1\approx\qty{19.8}{\kilo\meter\per\second}$.
+    \item We know that from conservation of momentum that the $y$ components of $m$ and $2m$ must sum to zero so
+          $$2v_2\sin\phi+v_1\sin\theta=0$$
+          and hence
+          $$\theta=\arcsin(-2\frac{v_2}{v_1}\sin\phi)$$
+          again, the value is dependent on which solution we accept for $v_2$, if we take the plus solution $\theta\approx \qty{74}{\degree}$ and if we take the negative
+          solution $\theta\approx \qty{-5.2}{\degree}$.
+  \end{enumerate}
+
+\end{soln}
+
+% PROBLEM 4
+\begin{problem}~
+\begin{enumerate}[label=(\alph*)]
+  \item Consider a multistage rocket of $n$ stages, each with exhaust speed $u$. Each stage of the
+        rocket has the same mass ratio at burnout, $k=m_i/m_f$. Show that the final speed of the $n$th
+        stage is $nu \ln k$.
+  \item To perform a rescue, a lunar landing craft needs to hover just above the surface of the
+        moon, which has a gravitational acceleration of $g/6$. The exhaust velocity is \qty{2000}{\meter\per\second}, but
+        fuel amounting to only 20\% of the total mass may be used. How long can the landing craft hover?
+\end{enumerate}
+\end{problem}
+\begin{soln}~
+  \begin{enumerate}[label=(\alph*)]
+    \item Recall that $\ln(a)+\ln(b)=\ln(ab)$.
+          Then since change in velocity of the $i$th stage is given by
+          $$\Delta v_i=u\ln(\frac{m_i}{m_{i+1}})=u\ln(k),$$
+          the total is
+          $$\Delta v=\sum_{i=1}^{n}\Delta v_i=\sum_{i=1}^{n}u\ln(k)=u\ln(k^n)=nu\ln(k).$$
+    \item We want to balance the gravitational force of the moon on the lander (which will decrease as fuel is burned),
+          $$F_g=-m\frac{g}{6}$$
+          with the thrust
+          $$F_T=u\frac{dm}{dt}$$
+          so that
+          $$-m\frac{g}{6}=u\frac{dm}{dt}\implies -\frac{g}{6}\int dt=u\int_{m_0}^{0.8m_0}\frac{1}{m}dm$$
+          and hence
+          $$-\frac{gt}{6}=u\ln(0.8)\implies t=-\frac{6u}{g}\ln(0.8)\approx\qty{273}{\second}.$$
+  \end{enumerate}
+\end{soln}
+\end{document}

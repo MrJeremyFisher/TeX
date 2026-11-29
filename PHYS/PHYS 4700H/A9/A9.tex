@@ -1,0 +1,220 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,bm}
+\usepackage{xcolor}
+\usepackage{cancel}
+\usepackage{graphicx}
+\usepackage{changepage}
+\usepackage{circuitikz}
+\usepackage{pgfplots}
+\usepackage{minted}
+\usepackage{physics}
+\usepackage{chemformula}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{siunitx}
+\usepackage{fontspec}
+\usepackage{relsize}
+\usepackage{subfig}
+\usepackage{todonotes}
+\usepackage{contour}
+\usepackage{pgffor}
+\usepackage{multicol, multirow, booktabs}
+\usepackage[breakable]{tcolorbox}
+\usepackage[inline]{enumitem}
+
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+\newtheorem{soln}{Solution}
+
+\pgfplotsset{compat=newest}
+\usetikzlibrary{lindenmayersystems}
+\usetikzlibrary{arrows}
+\usetikzlibrary{calc}
+\usetikzlibrary{positioning, fit}
+\usetikzlibrary{3d, perspective}
+\usetikzlibrary{math}
+\usetikzlibrary{fadings}
+\usetikzlibrary{angles,quotes} 
+\usetikzlibrary{decorations.markings}
+
+\definecolor{incolor}{HTML}{303F9F}
+\definecolor{outcolor}{HTML}{D84315}
+\definecolor{cellborder}{HTML}{CFCFCF}
+\definecolor{cellbackground}{HTML}{F7F7F7}
+\newcommand{\ui}{\hat{i}}
+\newcommand{\uj}{\hat{j}}
+\newcommand{\uk}{\hat{k}}
+\newcommand{\ux}{\hat{\mathbf{x}}}
+\newcommand{\uy}{\hat{\mathbf{y}}}
+\newcommand{\uz}{\hat{\mathbf{z}}}
+\newcommand{\uv}[1]{\hat{\bv{{#1}}}}
+\newcommand{\pr}[1]{{#1^\prime}}
+\newcommand{\pd}[2][]{{\frac{\partial^{#1}}{\partial {{#2}^{#1}}}}}
+\newcommand{\dif}[2][]{{\frac{d^{#1}}{d{{#2}^{#1}}}}}
+\newcommand{\grd}{\nabla}
+
+\pgfdeclarelayer{background}  
+\pgfsetlayers{background,main}
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+
+\makeatletter
+\newcommand{\boxspacing}{\kern\kvtcb@left@rule\kern\kvtcb@boxsep}
+\makeatother
+\newcommand{\prompt}[4]{
+    \ttfamily\llap{{\color{#2}[#3]:\hspace{3pt}#4}}\vspace{-\baselineskip}
+}
+
+\newcommand{\thevenin}[2]{
+  \begin{center}
+    \begin{circuitikz} \draw
+      (0,0) -- (2,0) to[battery1, l_=$V_{Th}\eq#1$] (2,2) 
+      to[resistor, l_=$R_{Th}\eq#2$] (0,2)
+      ;
+      \draw [o-] (-.07,2.079);
+      \draw [o-] (-.07,0.079);
+    \end{circuitikz}
+  \end{center}
+}
+
+\newcommand{\norton}[2]{
+  \begin{center}
+    \begin{circuitikz} \draw
+      (0,0) -- (3,0) to[american current source, l_=$I_{N}\eq#1$] (3,2) -- (0,2) (2,0)
+      to[resistor, l=$R_{N}\eq#2$] (2,2)
+      ;
+      \draw [o-] (-.07,2.079);
+      \draw [o-] (-.07,0.079);
+    \end{circuitikz}
+  \end{center}
+}
+
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Curl}{curl}
+\DeclareMathOperator{\sgn}{sgn}
+
+\newcommand{\highlight}[1]{\colorbox{yellow}{$\displaystyle #1$}}
+\newcommand{\ti}[1]{\widetilde{#1}}
+\renewcommand{\div}[1]{\bv{\nabla}\cdot #1}
+\renewcommand{\curl}[1]{\bv{\nabla}\times #1}
+
+\newfontface{\Kaufmann}{Kaufmann}
+\DeclareTextFontCommand{\kf}{\Kaufmann}
+\newcommand{\scriptr}{\fontsize{12pt}{12pt}\kf{r}\fontsize{10pt}{10pt}}
+
+\newfontface{\KaufmannB}{Kaufmann Bold}
+\DeclareTextFontCommand{\kfb}{\KaufmannB}
+\newcommand{\bscriptr}{\fontsize{12pt}{12pt}\kfb{r}\fontsize{10pt}{10pt}}
+\newcommand{\justif}[2]{&{#1}&\text{#2}}
+\newcommand{\bv}[1]{\bm{\mathrm{#1}}}
+
+\title{Physics 4700H: Assignment VIII}
+\author{Jeremy Favro (0805980) \\ Trent University, Peterborough, ON, Canada}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% PROBLEM 1
+\begin{problem} (This is a continuation of the 2nd question on problem set 8.)
+Now introduce carbon monoxide, \ch{CO}, into the system. Assume the concentration of \ch{O2} in
+the system remains the same as in (a), while the concentration of \ch{CO} is lower by a factor
+of 100, corresponding to a chemical potential of $\mu(\ch{CO})=\qty{-0.42}{\electronvolt}$. Let the energy of the
+myoglobin with \ch{CO} bonded to it be $\epsilon_2$, and suppose you know $\epsilon_2=\qty{-0.55}{\electronvolt}$. What fraction
+of the myoglobin molecules are oxygenated in equilibrium?
+
+
+Note that here the myoglobin is now in diffusive contact with reservoirs of two different
+species of particles with different chemical potentials. This problem is asking you to go back
+to our derivation of the probability of a state being occupied, starting from the ratio p1/p2,
+and generalize the argument to include two species of particle (\ch{O2} and \ch{CO}) and hence two
+chemical potentials. Then, when you calculate the partition function you will want a table
+with three rows.
+\end{problem}
+\begin{soln}
+  If we consider the entire group of reservoirs and system as a system itself, we can write the probability of being in state $1$, being in the
+  microcanonical ensemble (MCE), as
+  $$p_1=\frac{\Omega(S_1, N_{R1}=N-N_S-N_{R2}, N_{R2}=N-N_S-N_{R1}, U_{R1}=U-U_S-U_{R2}, U_{R_2}=U-U_S-U_{R1})}{\Omega}$$
+  where $N_{Ri}$ and $U_{Ri}$ are the number of particles in and energy of reservoir $i$,
+  $S_1$ is the entropy of the entire MCE group, and the denominator is the multiplicity of the system plus reservoirs being in any state.
+  The denominator is unfeasible to calculate, so we consider the ratio
+  $$\frac{p_1}{p_2}=\frac{\Omega(S_1, N_{R1}=N-N_{S1}-N_{R21}, N_{R2}=N-N_{S1}-N_{R11}, U_{R1}=U-U_{S1}-U_{R21}, U_{R_2}=U-U_{S1}-U_{R11})}
+    {\Omega(S_2, N_{R1}=N-N_{S2}-N_{R22}, N_{R2}=N-N_{S2}-N_{R12}, U_{R1}=U-U_{S2}-U_{R22}, U_{R_2}=U-U_{S2}-U_{R12})}$$
+  where the double index on $N_{Rij}$ and $U_{Rij}$ represents reservoir $i$ in state $j$.
+  We can factor out a common term, since we may write the total multiplicity
+  as the product of the multiplicities of the system and reservoirs. The common term is the multiplicity of the system,
+  as, in the MCE, all states are equally likely and hence $\omega_S(1)=\omega_S(2)$ so
+  $$\frac{p_1}{p_2}=\frac{\Omega(N_{R1}=N-N_{S1}-N_{R21}, N_{R2}=N-N_{S1}-N_{R11}, U_{R1}=U-U_{S1}-U_{R21}, U_{R_2}=U-U_{S1}-U_{R11})}
+    {\Omega(N_{R1}=N-N_{S2}-N_{R22}, N_{R2}=N-N_{S2}-N_{R12}, U_{R1}=U-U_{S2}-U_{R22}, U_{R_2}=U-U_{S2}-U_{R12})}.$$
+  In the MCE we may write
+  $$S=k_B\ln\Omega\implies \Omega=e^{S/k_B}$$
+  and hence we can write $\Omega_{Rij}$, the multiplicity of the $i$th reservoir in the $j$th state as $\Omega_{Rij}=e^{S_{Ri}/k_B}$ so that
+  $$\frac{p_1}{p_2}=\frac{e^{S_{R11}/k_B}e^{S_{R21}/k_B}}
+    {e^{S_{R12}/k_B}e^{S_{R22}/k_B}}.$$
+  We can use power laws to write
+  $$\frac{p_1}{p_2}=e^{(S_{R11}+S_{R21}-S_{R12}-S_{R22})/k_B}.
+  $$
+  with (as an example) $S_{R11}=S_R(N_{R1}=N-N_{S1}-N_{R21}, U_{R1}=U-U_{S1}-U_{R21})$
+  which we Taylor expand about $N_{R1} =N-N_{S1}-N_{R21}$ and $U_{R1}=U-U_{S1}-U_{R21}$
+  \begin{align*}
+    S_{R}(N_{R1}=N-N_{S1}-N_{R21}, U_{R1}=U-U_{S1}-U_{R21}) & \approx S_{R}(N_1,U_1)                                                             \\
+                                                            & \quad +(N_1-N_1+N_{S1}+N_{R21})\left.\frac{\partial S_R}{\partial N}\right)_{U,V}  \\
+                                                            & \quad +(U_1-U_1+U_{S1}+U_{R21})\left.\frac{\partial S_R}{\partial U}\right)_{N,V}  \\
+                                                            & \approx S_{R}(N_1,U_1)-(N_{S1}+N_{R21})\frac{\mu_1}{T}+(U_{S1}+U_{R21})\frac{1}{T}
+  \end{align*}
+  so, imagining we did this for the rest and got similar results,
+  \begin{align*}
+    \frac{p_1}{p_2} & \approx
+    \exp\left(\right.                                                                                  \\
+                    & \quad S_{R}(N_1,U_1)-(N_{S1}+N_{R21})\frac{\mu_1}{T}+(U_{S1}+U_{R21})\frac{1}{T} \\
+                    & \quad+S_{R}(N_1,U_1)-(N_{S1}+N_{R11})\frac{\mu_2}{T}+(U_{S1}+U_{R11})\frac{1}{T} \\
+                    & \quad-S_{R}(N_2,U_2)+(N_{S2}+N_{R22})\frac{\mu_1}{T}-(U_{S2}+U_{R22})\frac{1}{T} \\
+                    & \quad-S_{R}(N_2,U_2)+(N_{S2}+N_{R12})\frac{\mu_2}{T}-(U_{S2}+U_{R12})\frac{1}{T}
+    \left.\right)/k_B                                                                                  \\
+                    & =
+    \exp\left(\right.                                                                                  \\
+                    & \quad -\mu_1(N_{S1}+N_{R21})+(U_{S1}+U_{R21})                                    \\
+                    & \quad -\mu_2(N_{S1}+N_{R11})+(U_{S1}+U_{R11})                                    \\
+                    & \quad +\mu_1(N_{S2}+N_{R22})-(U_{S2}+U_{R22})                                    \\
+                    & \quad +\mu_2(N_{S2}+N_{R12})-(U_{S2}+U_{R12})
+    \left.\right)/k_BT
+  \end{align*}
+  where I cancelled all the $S_R$ terms as, since the entire group under MCE is isolated from the universe,
+  the total energy and number of particles is constant and so $N_1=N_2$ and $U_1=U_2$. I have no idea how to work this further, but I'll
+  leave it in in case it isn't total nonsense. I think
+  the end result I want is that
+  $$p_i=\frac{e^{(\mu(\ch{CO})N_{i\ch{CO}}+\mu(\ch{O2})N_{i\ch{O2}}-\epsilon_i)/k_BT}}{\mathcal{Z}}$$
+  so I'll roll with that.
+  To find the partition function we make a table,
+  \begin{table}[h]
+    \centering
+    \begin{tabular}{lll}
+      \toprule
+      $N_{\ch{CO}}$ & $N_{\ch{O2}}$ & $\epsilon_i$ (\unit{\electronvolt}) \\
+      \midrule
+      1             & 0             & $\epsilon_2=-0.55$                  \\
+      0             & 1             & $\epsilon_1=-0.36$                  \\
+      0             & 0             & 0                                   \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  and hence (sum over all states and numbers indexed by $i$)
+  $$\mathcal{Z}=\sum_{i}e^{(\mu(\ch{CO})N_{i\ch{CO}}+\mu(\ch{O2})N_{i\ch{O2}}-\epsilon_i)/k_BT}
+    =1
+    +e^{(\mu(\ch{CO})-\epsilon_2)/k_BT}
+    +e^{(\mu(\ch{O2})+\epsilon_1)/k_BT}.
+  $$
+  We want the fraction of myoglobin oxygenated in equilibrium, i.e. the probability
+  that myoglobin is oxygenated (I think? Don't know where else to go).
+  We can find this using the expressions above to be
+  $$p_{\ch{O2}}=\frac{e^{(\mu(\ch{O2})+\epsilon_1)/k_BT}}{1
+    +e^{(\mu(\ch{CO})-\epsilon_2)/k_BT}
+    +e^{(\mu(\ch{O2})+\epsilon_1)/k_BT}}$$
+  which evaluates to around \num{1.4e-13}. If that's right, wow!
+  As was discussed in class \ch{CO} is very dangerous, in the presence of \ch{CO} at $1/100$th the atmospheric oxygen concentration, hardly
+  any myoglobin is oxygenated. The fraction of \ch{CO} bonded myoglobin is $0.992$ for reference according to the equation above.
+\end{soln}
+\end{document}
