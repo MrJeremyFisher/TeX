@@ -129,12 +129,13 @@ derive an expression for the density of states of spin-0 particles in two dimens
   Similarly to in class, here the energy we are considering is a circle where $n_x^2+n_y^2=n_\epsilon^2$. We get then that
   $$n_\epsilon=\sqrt{\frac{2mL^2\epsilon}{\hbar^2\pi^2}}.$$
   This means that the area of states with energy less than $\epsilon$ is
-  $$A_\epsilon=\pi n_\epsilon^2=\frac{2mL^2\epsilon}{\hbar^2\pi}.$$
+  $$A_\epsilon=\frac{1}{4}\pi n_\epsilon^2=\frac{mL^2\epsilon}{2\hbar^2\pi}$$
+  where the division by four comes from the knowledge that we want only one quadrant where $n_x,n_y>0$.
   Then we want to use $g(\epsilon)=dN_\epsilon/d\epsilon$ so, since there is no spin degeneracy and the
   states occupy an area of one (each),
   $$N_\epsilon=\frac{A_\epsilon}{1}$$
   and so the density of states is
-  $$g(\epsilon)=\frac{dN_\epsilon}{d\epsilon}=\frac{2mL^2}{\hbar^2\pi}.$$
+  $$g(\epsilon)=\frac{dN_\epsilon}{d\epsilon}=\frac{mL^2}{2\hbar^2\pi}.$$
 \end{soln}
 
 % PROBLEM 2
@@ -167,7 +168,7 @@ energy of a degenerate Fermi gas in three dimensions is $U_0=3N\epsilon_F/5$.
   $$U_0=\avg{E}_{\text{Entire system}}=N\avg{E}_{\text{Per state}}=\sum_{\text{states}} E_{\text{state}}\avg{N_{state}}.$$
   Using density of states we convert this to an integral as
   $$U_0=\int g(\epsilon)\epsilon f_{FD}(\epsilon)d\epsilon.$$
-  We found in class that for a 3D gas of Fermions ($g_s=1/2$)
+  We found in class that for a 3D gas of Fermions ($g_s=2$)
   $$g(\epsilon)=\frac{1}{2\pi^2}\left(\frac{2mL^2}{\hbar^2}\right)^{3/2}\sqrt{\epsilon}$$
   and with
   $$\lim_{T\to 0} f_{FD}=\lim_{T\to 0}\frac{1}{1+e^{-(\mu-\epsilon)/k_BT}}=1$$
