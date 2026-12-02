@@ -16,7 +16,7 @@
 \usepackage{subfig}
 \usepackage{mhchem}
 \usepackage{todonotes}
-\usepackage{biblatex}
+\usepackage[style=alphabetic]{biblatex}
 \usepackage{multicol, multirow, booktabs}
 \usepackage[breakable]{tcolorbox}
 % \usepackage[inline]{enumitem}
@@ -96,6 +96,34 @@
 \newcommand{\bv}[1]{\bm{\mathrm{#1}}}
 \addbibresource{citations.bib}
 
+\DeclareBibliographyDriver{std}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author/editor+others/translator+others}%
+  \setunit{\labelnamepunct}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+  \usebibmacro{date}%
+  \newunit\newblock
+  \usebibmacro{finentry}}
+
+\DeclareBibliographyAlias{article}{std}
+\DeclareBibliographyAlias{book}{std}
+\DeclareBibliographyAlias{booklet}{std}
+\DeclareBibliographyAlias{collection}{std}
+\DeclareBibliographyAlias{inbook}{std}
+\DeclareBibliographyAlias{incollection}{std}
+\DeclareBibliographyAlias{inproceedings}{std}
+\DeclareBibliographyAlias{manual}{std}
+\DeclareBibliographyAlias{misc}{std}
+\DeclareBibliographyAlias{online}{std}
+\DeclareBibliographyAlias{patent}{std}
+\DeclareBibliographyAlias{periodical}{std}
+\DeclareBibliographyAlias{proceedings}{std}
+\DeclareBibliographyAlias{report}{std}
+\DeclareBibliographyAlias{thesis}{std}
+\DeclareBibliographyAlias{unpublished}{std}
+\DeclareBibliographyAlias{*}{std}
 
 \title{Mach-Zehnder Fiber Wavelength Multiplexing}
 \author{Jeremy Favro (0805980) \\ Trent University, Peterborough, ON, Canada}
@@ -107,22 +135,10 @@
 \end{frame}
 \begin{frame}
   \frametitle{What am I talking about}
-  \begin{columns}
-    % \begin{column}{0.5\textwidth}
-    %   \begin{itemize}
-    %     \item DNA is made by copying other DNA. RNA is half of DNA
-    %     \item Bootstrap paradox: where did the first DNA come from?
-    %     \item How can we replicate these conditions?
-    %   \end{itemize}
-    % \end{column}
-    % % Column 2    
-    \begin{column}{1\textwidth}
-      \begin{figure}
-        \centering
-        \missingfigure{13.22}
-      \end{figure}
-    \end{column}
-  \end{columns}
+  \begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Figure.png}
+  \end{figure}
 \end{frame}
 
 \begin{frame}
@@ -152,14 +168,15 @@
           \label{subfig:b}%
         }\\
         \subfloat[Planar circuits]{%
-          \includegraphics[width=.48\linewidth]{example-image}%
+          % https://www.google.com/url?sa=t&source=web&rct=j&url=https%3A%2F%2Fwww.sciencedirect.com%2Ftopics%2Fengineering%2Fchannel-waveguide&ved=0CBcQjRxqFwoTCJCmkt_Os5gDFQAAAAAdAAAAABA7&opi=89978449
+          \includegraphics[width=.48\linewidth]{Images/Planar Circuits.png}%
           \label{subfig:c}%
         }\hfill
         \subfloat[Bulk optics]{%
-          \includegraphics[width=.48\linewidth]{example-image}%
+          \includegraphics[width=.48\linewidth]{Images/Microlense.png}%
           \label{subfig:d}%
         }
-        \caption{A nucleotide.}
+        \caption{Different multi-fiber coupling strategies}
       \end{figure}
     \end{column}
   \end{columns}
@@ -170,15 +187,16 @@
   \begin{columns}
     \begin{column}{0.5\textwidth}
       \begin{itemize}
-        \item 
+        \item Easy enough to execute
+        \item Also easy to introduce undesired properties
       \end{itemize}
     \end{column}
     % Column 2    
     \begin{column}{0.5\textwidth}
       \begin{figure}
         \centering
-
-        \caption{}
+        \includegraphics[width=\linewidth]{Images/Twist Fiber.png}
+        \caption{Twist fiber manufacturing cartoon. (\url{https://www.tpub.com/neets/tm/108-11.htm})}
       \end{figure}
     \end{column}
   \end{columns}
@@ -187,17 +205,19 @@
 \begin{frame}
   \frametitle{Polishing}
   \begin{columns}
-    \begin{column}{0.5\textwidth}
+    \begin{column}{0.3\textwidth}
       \begin{itemize}
-        \item 
+        \item Easy to do for two fibers
+        \item Much more challenging for more fibers
+        \item Sensitive to environment
       \end{itemize}
     \end{column}
     % Column 2    
-    \begin{column}{0.5\textwidth}
+    \begin{column}{0.7\textwidth}
       \begin{figure}
         \centering
-
-        \caption{}
+        \includegraphics[width=\linewidth]{Images/Polishing.png}
+        \caption{Fiber polishing jig. (\cite{mdkhan})}
       \end{figure}
     \end{column}
   \end{columns}
@@ -208,58 +228,133 @@
   \begin{columns}
     \begin{column}{0.5\textwidth}
       \begin{itemize}
-        \item 
+        \item Difficult to manufacture
+        \item Mechanically stable
+        \item Difficult to couple to
       \end{itemize}
     \end{column}
     % Column 2    
     \begin{column}{0.5\textwidth}
       \begin{figure}
         \centering
-
-        \caption{}
+        \includegraphics[width=\linewidth]{Images/Planar Circuits.png}
+        \caption{Planar waveguide circuit components. (\cite{SUHARA2008165})}
       \end{figure}
     \end{column}
   \end{columns}
 \end{frame}
 
+% \begin{frame}
+%   \frametitle{Bulk Optics}
+%   \begin{columns}
+%     \begin{column}{0.5\textwidth}
+%       \begin{itemize}
+%         \item
+%       \end{itemize}
+%     \end{column}
+%     % Column 2    
+%     \begin{column}{0.5\textwidth}
+%       \begin{figure}
+%         \centering
+%         \includegraphics[width=\linewidth]{Images/Microlense.png}
+%         \caption{}
+%       \end{figure}
+%     \end{column}
+%   \end{columns}
+% \end{frame}
+
 \begin{frame}
-  \frametitle{Bulk Optics}
+  \frametitle{Interfering}
   \begin{columns}
     \begin{column}{0.5\textwidth}
       \begin{itemize}
-        \item 
+        \item For fun, choose planar circuits
+        \item How can we interfere light in such an environment?
+        \item Evidently, a phase shift is needed in one arm
       \end{itemize}
     \end{column}
     % Column 2    
     \begin{column}{0.5\textwidth}
       \begin{figure}
         \centering
-
-        \caption{}
+        \includegraphics[width=\linewidth]{Images/Planar Amplifier.png} % https://www.rp-photonics.com/integrated_optics.html
+        \caption{Erbium doped amplifiers on a planar optical circuit (\url{https://www.rp-photonics.com/integrated_optics.html})}
       \end{figure}
     \end{column}
   \end{columns}
 \end{frame}
 
 \begin{frame}
-  \frametitle{Summary}
+  \frametitle{What am I talking about}
+  \begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Figure.png}
+  \end{figure}
+\end{frame}
+
+% \begin{frame}
+%   \frametitle{Phase Difference: Turning Point}
+%   \begin{columns}
+%     \begin{column}{0.5\textwidth}
+%       \begin{itemize}
+%         \item Turning points in planar waveguides introduce a $\pi$ phase shift
+%         \item \cite{LiangZheng2005Eeef}
+%       \end{itemize}
+%     \end{column}
+%     % Column 2    
+%     \begin{column}{0.5\textwidth}
+%       \begin{figure}
+%         \centering
+%         \includegraphics[width=\linewidth]{Images/Planar Amplifier.png} % https://www.rp-photonics.com/integrated_optics.html
+%         \caption{Erbium doped amplifiers on a planar optical circuit}
+%       \end{figure}
+%     \end{column}
+%   \end{columns}
+% \end{frame}
+
+\begin{frame}
+  \frametitle{Phase Difference}
   \begin{columns}
     \begin{column}{0.5\textwidth}
       \begin{itemize}
-        \item Nucleotide bonding into DNA/RNA energetically unfavourable, physically unlikely
-        \item Constrain nucleotides to a 2D surface
-        \item Enables spontaneous bonding and DNA/RNA formation
-        \item Ultrasonic levitators are much less complex than other solutions
+        \item Many ways to accomplish phase modulation
+        \item Common to almost all is heating to fine tune refractive index
+        \item Heating allows precise control of phase shift
       \end{itemize}
     \end{column}
-
+    % Column 2    
     \begin{column}{0.5\textwidth}
       \begin{figure}
         \centering
-        \caption{Non-levitating wet-dry cycle device.}
+        \includegraphics[width=\linewidth]{Images/Heated Plot.png} % https://www.sciencedirect.com/science/article/pii/S2666950126001458#bb0215
+        \caption{Heater voltage induced phase change in a temperature controlled waveguide. \cite{PARISHANI2026101101}}
       \end{figure}
     \end{column}
   \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Phase Difference}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item Modern, efficient heaters require low power
+        \item High precision phase changes are easy to achieve
+        \item Heating also required to compensate in other phase changing implementations
+      \end{itemize}
+    \end{column}
+    % Column 2    
+    \begin{column}{0.5\textwidth}
+      \begin{figure}
+        \centering
+        \includegraphics[width=\linewidth]{Images/Optical Parameters.png} % https://www.sciencedirect.com/science/article/pii/S2666950126001458#bb0215
+        \caption{Variation of optical parameters in heated waveguide. \cite{PARISHANI2026101101}}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}
+  \frametitle{Bibliography}
   \nocite{*}
   \printbibliography[]
 \end{frame}
