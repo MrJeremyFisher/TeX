@@ -187,40 +187,43 @@ $$\bv{B}(\bv{r},t)=\frac{1}{c}(\uv{\bscriptr}\times \bv{E})=\frac{1}{c^2}(\bv{v}
           and get
           $Ev\bv{E}(\uz\cdot \uv{R})=\bv{E}(\bv{v}\cdot \bv{E})$ so that
           $$\bv{S}=\epsilon_0\left(E^2\bv{v}-(\bv{v}\cdot\bv{E})\bv{E}\right).$$
-    \item Okay: Parametrize the plane in $\bv{r}$, a vector entirely in the plane, and $\phi$ to sweep out all angles. Then take $\theta_R$, the angle between $\bv{R}$ and $\uz$,
-          $\bv{R}$ being the vector from the charge (the origin in the case) and the ``observer'' (the plane).
-          The area element is $d\bv{a}=rdrd\phi\uz$ and since $r=R\sin\theta_R$, $dr=R\cos\theta_Rd\theta_R$ and hence $d\bv{a}=R^2\sin\theta_R\cos\theta_Rd\theta_Rd\phi\uz$ so
-          $$P_{tot}=\int_\mathcal{S}\bv{S}\cdot d\bv{a}=v\epsilon_0\int_0^{2\pi}\int_0^{\pi/2}E^2(\uz-\uv{R}(\uz\cdot \uv{R}))\cdot \uz R^2\sin\theta_R\cos\theta_Rd\theta_Rd\phi.$$
-          Now note that $(\uz-\uv{R}(\uz\cdot \uv{R}))\cdot \uz=1-(\uz\cdot\uv{R})^2=1-\cos^2\theta_R=\sin^2\theta_R$ so
+    \item Parametrize the plane in $\bv{r}$, a vector entirely in the plane, and $\phi$ to sweep out all angles. Then take $\theta_R$, the angle between $\bv{R}$ and $\uz$,
+          $\bv{R}$ being the vector from the charge (the origin in this case) and the ``observer'' (the plane). In this system,
+          we can write $\sin\theta_R=r/R$ so that, using $\hat{R}=\bv{R}/R$,
           \begin{align*}
-            P_{tot} & =v\epsilon_0\int_0^{2\pi}\int_0^{\pi/2}E^2R^2\sin^3\theta_R\cos\theta_Rd\theta_Rd\phi                                                                                                                                 \\
-                    & =2\pi v\epsilon_0\frac{q^2}{16\pi^2\epsilon_0^2}\int_0^{\pi/2}\frac{\left(1-\left(\frac{v}{c}\right)^2\right)^2}{(1-\left(\frac{v}{c}\right)^2\sin^2\theta_R)^{3}}\frac{1}{R^4}R^2\sin^3\theta_R\cos\theta_Rd\theta_R \\
-                    & =\frac{q^2v}{8\pi\epsilon_0}\int_0^{\pi/2}\frac{\left(1-\left(\frac{v}{c}\right)^2\right)^2}{(1-\left(\frac{v}{c}\right)^2\sin^2\theta_R)^{3}}\frac{1}{R^2}\sin^3\theta_R\cos\theta_Rd\theta_R                        \\
+            \bv{E}(\bv{r},t) & =\frac{q}{4\pi\epsilon_0}\frac{1-\left(\frac{v}{c}\right)^2}{(1-\left(\frac{v}{c}\right)^2\left(\frac{r}{R}\right)^2)^{3/2}}\frac{\bv{R}}{R^3} \\
+                             & =\frac{q}{4\pi\epsilon_0}\frac{1-\left(\frac{v}{c}\right)^2}{(R^2-\left(\frac{v}{c}\right)^2r^2)^{3/2}}\bv{R}                                  \\
+                             & =\frac{q}{4\pi\epsilon_0}\frac{1-\left(\frac{v}{c}\right)^2}{(r^2+Z^2-\left(\frac{v}{c}\right)^2r^2)^{3/2}}\bv{R}                              \\
+                             & =\frac{q}{4\pi\epsilon_0}\frac{1-\left(\frac{v}{c}\right)^2}{(Z^2+\left[1-\left(\frac{v}{c}\right)^2\right]r^2)^{3/2}}\bv{R}.
           \end{align*}
-          now take $u=\sin^2\theta_R$ so that $du=2\sin\theta_R\cos\theta_Rd\theta_R$ so that the integral becomes
+          Then we found above that $\bv{S}=\epsilon_0E^2v\left(\uz-(\uz\cdot\uv{R})\uv{R}\right)$. Now, this took me a while,
+          but since you ask \emph{only} for the power flowing \emph{through} the plane, we integrate only the $\uz$ component of this,
           \begin{align*}
-            P_{tot} & =\frac{q^2v}{8\pi\epsilon_0}\int_0^{\pi/2}\frac{\left(1-\left(\frac{v}{c}\right)^2\right)^2u}{(1-\left(\frac{v}{c}\right)^2u)^{3}}\frac{1}{R^2}\sin\theta_R\cos\theta_R\frac{du}{2\sin\theta_R\cos\theta_R} \\
-                    & =\frac{q^2v}{16\pi\epsilon_0}\frac{1}{R^2}\int_0^{\pi/2}\frac{\left(1-\left(\frac{v}{c}\right)^2\right)^2u}{(1-\left(\frac{v}{c}\right)^2u)^{3}}du                                                          \\
-                    & =\frac{q^2v}{16\pi\epsilon_0}\frac{\left(1-\left(\frac{v}{c}\right)^2\right)^2}{R^2}
-            \left[\frac{1}{2\left(\frac{v}{c}\right)^4(1-\left(\frac{v}{c}\right)^2\sin^2\theta_R)^2}-\frac{1}{\left(\frac{v}{c}\right)^4(1-\left(\frac{v}{c}\right)^2\sin^2\theta_R)}\right]_0^{\pi/2}                           \\
-                    & =\frac{q^2v}{16\pi\epsilon_0}\frac{\left(1-\left(\frac{v}{c}\right)^2\right)^2}{R^2}
-            \left[
-              \frac{1}{2\left(\frac{v}{c}\right)^4(1-\left(\frac{v}{c}\right)^2)^2}-\frac{1}{\left(\frac{v}{c}\right)^4(1-\left(\frac{v}{c}\right)^2)}
-              -\frac{1}{2\left(\frac{v}{c}\right)^4}+\frac{1}{\left(\frac{v}{c}\right)^4}
-            \right]                                                                                                                                                                                                               \\
-                    & =\frac{q^2v}{16\pi\epsilon_0}\frac{\left(1-\left(\frac{v}{c}\right)^2\right)^2}{R^2}
-            \left[
-              \frac{1-2(1-\left(\frac{v}{c}\right)^2)+(1-\left(\frac{v}{c}\right)^2)^2}{2\left(\frac{v}{c}\right)^4(1-\left(\frac{v}{c}\right)^2)^2}
-            \right]                                                                                                                                                                                                               \\
-                    & =\frac{q^2v}{32\pi\epsilon_0}\frac{1}{R^2}
-            \cancelto{1}{\left[
-                \frac{\left(1-(1-\left(\frac{v}{c}\right)^2)\right)^2}{\left(\frac{v}{c}\right)^4}
-                \right]}
+            \bv{S}\cdot\uz & =\epsilon_0E^2v(1-(\uz\cdot\uv{R})^2)                            \\
+                           & =\epsilon_0E^2v(1-\cos^2\theta_R)=\epsilon_0E^2v(\sin^2\theta_R) \\
+                           & =\epsilon_0E^2v\frac{r^2}{R^2}                                   \\
+                           & =\epsilon_0E^2v\frac{r^2}{R^2}.
           \end{align*}
-          which is so close!!! I think there's something with noting that the $R$ triangle has vertical side with constant length $Z$.
-          To get this out of an integral doesn't make sense. Should it have been $Z$ all along??
-    \item If there are no accelerating charges, how is there power flow in this case? Is the power flowing in part (b)
-          ``radiation''?
+          Really only-power-through-the-plane thing should've been obvious since when doing the integral I would do $\bv{S}\cdot\uz$ anyway for
+          the are element, but actually seeing it ahead of time helped me work out some simplifications so that I end up with a workable integral.
+          We get then
+          $$S_z=\frac{q^2v}{16\pi^2\epsilon_0}\frac{\left(1-\left(\frac{v}{c}\right)^2\right)r^2}{(Z^2+\left[1-\left(\frac{v}{c}\right)^2\right]r^2)^{3}}.$$
+          To integrate over the plane we take area element $da=rdrd\phi$ and integrate $r$ from zero to $\infty$ and $\phi$ from zero to $2\pi$. The
+          $\phi$ integral just picks up a prefactor of $2\pi$ so
+          $$P=\frac{q^2v}{8\pi\epsilon_0}\int_{0}^{\infty}\frac{\left(1-\left(\frac{v}{c}\right)^2\right)^2r^3}{(Z^2+\left[1-\left(\frac{v}{c}\right)^2\right]r^2)^{3}}dr.$$
+          Let $u=r^2$ so that $du=2rdr$ and
+          $$P=\frac{q^2v}{16\pi\epsilon_0}\int_{0}^{\infty}\frac{\left(1-\left(\frac{v}{c}\right)^2\right)^2u}{(Z^2+\left[1-\left(\frac{v}{c}\right)^2\right]u)^{3}}du$$
+          which lets us use the given integral formula to find that
+          $$P=\frac{q^2v}{16\pi\epsilon_0}\left(1-\left(\frac{v}{c}\right)^2\right)^2\left[\frac{Z^2}{2\left[1-\left(\frac{v}{c}\right)^2\right]^2(\left[1-\left(\frac{v}{c}\right)^2\right]u+Z^2)^2}-\frac{1}{\left[1-\left(\frac{v}{c}\right)^2\right]^2(\left[1-\left(\frac{v}{c}\right)^2\right]u+Z^2)}\right]_0^\infty.$$
+          Note then that the expression above, when evaluated at $u=\infty$ is zero, and at $u=\infty$ simplifies to
+          $$P=-\frac{q^2v}{16\pi\epsilon_0}\left(1-\left(\frac{v}{c}\right)^2\right)^2\left[\frac{1}{2\left[1-\left(\frac{v}{c}\right)^2\right]^2Z^2}-\frac{1}{\left[1-\left(\frac{v}{c}\right)^2\right]^2Z^2}\right]$$
+          which when we add the fractions becomes
+          $$P=\frac{q^2v}{16\pi\epsilon_0}\left[\frac{\left(1-\left(\frac{v}{c}\right)^2\right)^2}{2\left[1-\left(\frac{v}{c}\right)^2\right]^2Z^2}\right]$$
+          which simplifies down when we cancel the Lorentz gamma thing to the answer we wanted,
+          $$P=\frac{q^2v}{32\pi\epsilon_0Z^2}.$$
+    \item No, the energy flow isn't radiation because its magnitude is distance-dependent. All we said was that non-accelerating charges don't
+          produce radiation, which, when integrated over an enclosing surface, has constant magnitude regardless of how far that surface is from the source.
+          Here energy is still flowing, it just dies off very quickly.
   \end{enumerate}
 \end{soln}
 
@@ -319,12 +322,33 @@ the accepted standard. You have been hired by the Neighbourhood Association to a
 \end{enumerate}
 
 In (a) and (b) make sure to only write answers in terms of parameters named in the problem as well as in
-terms of the total radiated power! This will help you gain insight from the answers. You may use the in-
-class-derived equations for the average Poynting vector and radiated power from the appropriate dipole,
+terms of the total radiated power! This will help you gain insight from the answers. You may use the in-class-derived
+equations for the average Poynting vector and radiated power from the appropriate dipole,
 without needing to re-derive them. For part (b), you are being asked to evaluate the choice of measurement
 position the engineer took, and asked to find a natural ground-based position to make the measurement.
 \end{problem}
-\begin{soln}
-
+\begin{soln}~
+  \begin{enumerate}[label=(\alph*)]
+    \item In class we found that
+          $$\avg{\bv{S}}=\frac{\mu_0m_0^2\omega^4}{32\pi^2c^3}\frac{\sin^2\theta}{r^2}\uv{r}.$$
+          Recall that the intensity is given by
+          $$I=\avg{\abs{\bv{S}}}=\frac{\mu_0m_0^2\omega^4}{32\pi^2c^3}\frac{\sin^2\theta}{r^2}.$$
+          Now, $r$ is the distance from the tip of the tower, and we are given that $R$ is the distance from the base. $\theta$ measures the angle
+          between $r$ and $h$, with opposite $R$. We can hence rewrite $r=\sqrt{R^2+h^2}$ and $\sin\theta=R/r=R/\sqrt{R^2+h^2}$ so that
+          $$I=\frac{\mu_0m_0^2\omega^4}{32\pi^2c^3}\frac{R^2}{(R^2+h^2)^2}.$$
+          Finally recall that we found the total radiated power in class to be
+          $$P=\frac{\mu_0m_0^2\omega^4}{12\pi c^3}$$ which allows us to rewrite $I$ as
+          $$I=\frac{3P}{8\pi}\frac{R^2}{(R^2+h^2)^2}$$
+          which is entirely in terms of the given variables.
+    \item For an ideal dipole we know that the energy directly on-axis is zero, so directly below (which is on-axis) is not such a good place to measure. The engineer would want to measure
+          at the point of greatest intensity, i.e. $R$ for which $dI/dR=0$,
+          $$\frac{dI}{dR}=\frac{3P}{8\pi}\frac{d}{dR}\frac{R^2}{(R^2+h^2)^2}=\frac{3P}{8\pi}\left[\frac{2R}{(R^2+h^2)^2}-\frac{4R^3}{(R^2+h^2)^3}\right]=0\implies
+            R=h.$$
+    \item At the measurement point,
+          $$I=\frac{3P}{32\pi h^2}$$
+          which corresponds to an output of
+          $I\approx\qty{0.026}{\watt\per\meter\squared}=\qty{2.6}{\micro\watt\per\centi\meter\squared}$,
+          very much in compliance.
+  \end{enumerate}
 \end{soln}
 \end{document}
