@@ -154,7 +154,19 @@
           $$\abs{f(x)-f(y)}<\abs{x-y},$$
           so we take $\delta =\epsilon$, and trivially (haha) $\abs{f(x)-f(y)}<\abs{x-y}<\delta=\epsilon$.
     \item In this case we want to show that for each $\epsilon>0$ there exists a $\delta>0$ such that,
-          for $x,y\in S\subseteq \dom(f)$, $\abs{x-y}<\delta \nRightarrow \abs{f(x)-f(y)}<\epsilon$.
+          for $x,y\in S\subseteq \dom(f)$, $\abs{x-y}<\delta \nRightarrow \abs{f(x)-f(y)}<\epsilon$. We may choose an $\epsilon$,
+          so pick $\epsilon=1$. Then if $\abs{x-y}<\delta$, take $y=x+\frac{\delta}{2}$ so that
+          $$\abs{x-y}=\frac{\delta}{2}<\delta.$$
+          Then \begin{align*}
+            \abs{x^3-y^3} & =\abs{x^3-\left(x+\frac{\delta}{2}\right)^3}                              \\
+                          & =\abs{x^3-(x^3+\frac{3\delta}{2}x^2+\frac{3\delta}{4}x+\frac{\delta}{8})} \\
+                          & =\abs{\frac{3\delta}{2}x^2+\frac{3\delta}{4}x+\frac{\delta}{8}}.
+          \end{align*}
+          Since we need this to be smaller than $\epsilon=1$ for every $x\in\mathbb{R}$, take $x>0$ and note then that, since all the terms are positive,
+          $$\abs{x^3-y^3}\geq \frac{3\delta}{2}x^2.$$
+          We can force 
+          $$\frac{3\delta}{2}x^2>1\implies x>\sqrt{\frac{2}{3\delta}}$$
+          so that, despite $\abs{x-y}<\delta$, $\abs{f(x)-f(y)}>\epsilon$, hence no uniform continuity.
   \end{enumerate}
 \end{soln}
 
@@ -185,25 +197,25 @@ to justify your answer.
           and since $\abs{(x+6)(x-4)}=\abs{x^2+2x-24}=\abs{x^2+2x-3-21}=\abs{f(x)-L}$, the limit does exist, and is $21$, as expected.
     \item Again since the function is continuous we expect the limit to be it's value at $x=3$, 53. Consider then
           $$\abs{f(x)-L}=\abs{2x^3-1-53}=\abs{2x^3-54}<\epsilon.$$
-          Now we can factor out a two to obtain $2(x^3-27)=2(x^3-3^3)=2(x-3)(x+3)^2$ so that
-          $$2\abs{(x-3)(x+3)^2}<\epsilon\iff \abs{x-3}<\frac{\epsilon}{2(x+3)^2}$$
+          Now we can factor out a two to obtain $2(x^3-27)=2(x^3-3^3)=2(x-3)(x^2+3x+9)$ so that
+          $$2\abs{(x-3)(x^2+3x+9)^2}<\epsilon\iff \abs{x-3}<\frac{\epsilon}{2(x^2+3x+9)^2}$$
           for $x\neq -3$.
           Again if we are to isolate $\abs{x-3}$ to obtain an expression for $\delta$, we want to make the assumption that
           $\delta$, and hence $\epsilon$ are small so we can eliminate the $x$ dependence from the left hand side above.
-          If we take $\delta<1$, then since we want $\abs{x-3}<\delta$ so $2<x<4$ and hence $25<(x+3)^2<49$ which we invert to see that
-          $$\frac{1}{98}<\frac{1}{(x+3)^2}<\frac{1}{50}\iff \frac{\epsilon}{98}<\frac{\epsilon}{(x+3)^2}<\frac{\epsilon}{50}$$
-          so we take $\delta=\frac{\epsilon}{98}$.
+          If we take $\delta<1$, then since we want $\abs{x-3}<\delta$ so $2<x<4$ and hence $19<x^2+3x+9<37$ which we invert to see that
+          $$\frac{1}{38}<\frac{1}{2(x^2+3x+9)}<\frac{1}{74}\iff \frac{\epsilon}{38}<\frac{\epsilon}{2(x^2+3x+9)}<\frac{\epsilon}{74}$$
+          so we take $\delta=\frac{\epsilon}{74}$.
 
 
-          Then consider $\abs{x-3}<\delta=\frac{\epsilon}{98}$. Multiplying by $2(x+3)^2$ gives
-          $$\abs{x-3}<\frac{\epsilon}{98}\implies 2\abs{x-3}(x+3)^2<\frac{\epsilon}{98}2(x+3)^2.$$
-          Now, if $\delta$ is small ($<1$), $\abs{x-3}<\delta<1$ and so $2<x<4$ and hence $25<(x+3)^2<49$. If we invert that inequality
+          Then consider $\abs{x-3}<\delta=\frac{\epsilon}{74}$. Multiplying by $2(x^2+3x+9)$ gives
+          $$\abs{x-3}<\frac{\epsilon}{74}\implies 2\abs{x-3}(x^2+3x+9)<\frac{\epsilon}{74}2(x^2+3x+9).$$
+          Now, if $\delta$ is small ($<1$), $\abs{x-3}<\delta<1$ and so $2<x<4$ and hence $19<x^2+3x+9<37$. If we invert that inequality
           and divide by two,
-          $$\frac{1}{98}<\frac{1}{2(x+3)^2}<\frac{1}{50}\implies \epsilon<98\frac{\epsilon}{2(x+3)^2}$$
+          $$\frac{1}{74}<\frac{1}{2(x^2+3x+9)}<\frac{1}{38}\implies \epsilon<74\frac{\epsilon}{2(x^2+3x+9)}$$
           so then
-          $$2\abs{x-3}(x+3)^2<\frac{\epsilon}{98}2(x+3)^2<\frac{1}{98}2(x+3)^2\cdot98\frac{\epsilon}{2(x+3)^2}=\epsilon$$
+          $$2\abs{x-3}(x^2+3x+9)<\frac{\epsilon}{74}2(x^2+3x+9)<\frac{1}{74}2(x^2+3x+9)\cdot74\frac{\epsilon}{2(x^2+3x+9)}=\epsilon$$
           and so since
-          $$2\abs{x-3}(x+3)^2=\abs{2x^3-54}=\abs{2x^3-1-53}=\abs{f(x)-L},$$
+          $$2\abs{x-3}(x^2+3x+9)=\abs{2x^3-54}=\abs{2x^3-1-53}=\abs{f(x)-L},$$
           the limit is indeed $53$.
   \end{enumerate}
 \end{soln}
@@ -235,7 +247,7 @@ limit theorems (e.g., product or quotient rules).
   $$M<\frac{L/2}{(x-a)^2}\implies (x-a)^2<\frac{L}{2M}.$$
   If we take the square root of both sides we implicitly require an absolute value on $x-a$ so that we avoid imaginary numbers
   $$\abs{x-a}<\sqrt{\frac{L}{2M}}.$$
-  Take then $$\delta''=\min{\sqrt{\frac{L}{2M}},\delta}.$$
+  Take then $$\delta''=\min\{\sqrt{\frac{L}{2M}},\delta\}.$$
   Then, whenever $0<\abs{x-a}<\delta''$,
   both
   $$\abs{x-a}<\sqrt{\frac{L}{2M}}\implies \frac{1}{(x-a)^2}>\frac{2M}{L}$$
@@ -253,7 +265,7 @@ radius of convergence of the following
 \begin{enumerate}[label=(\alph*)]
   \item $\displaystyle\sum_{n=0}^{\infty}a_n^kx^n$ for some fixed $k\in\mathbb{N}$.
   \item $\displaystyle\sum_{n=0}^{\infty}a_nx^{kn}$ for some fixed $k\in\mathbb{N}$.
-  \item $\displaystyle\sum_{n=0}^{\infty}a_n^kx^{2n+1}$.
+  \item $\displaystyle\sum_{n=0}^{\infty}a_nx^{2n+1}$.
 \end{enumerate}
 \end{problem}
 \begin{soln}~
@@ -265,9 +277,16 @@ radius of convergence of the following
           using the product limit law, hence the radius of convergence is $3^k$.
     \item Call $y=x^k$, then the series converges for $y<3$ by the problem statement. The series then has radius of convergence
           $3^{1/k}$ since $y<3\implies x^k<3\implies x<3^{1/k}$.
-    \item This is just a special case of the above,
-          $$\sum_{n=0}^{\infty}a_n^kx^{2n+1}=x\sum_{n=0}^{\infty}a_n^kx^{2n}$$
-          which will converge for $x<\sqrt{3}$.
+    \item I don't know how to solve this, and as was discussed in class we're throwing out the question, but I do want to note that the factoring 
+    out an $x$ trick doesn't work. If
+    $$\sum_{n=0}^{\infty}a_nx^{2n+1}=x\sum_{n=0}^{\infty}a_nx^{2n}$$
+    then the series has radius of convergence $3^{1/2}$ from what we said in part (b). This would imply that for the series
+    $\sum_{n=0}^{\infty}a_nx^{2n+1}$, the limit 
+    $$\limsup_{n\to\infty}\abs{a_{2n+1}}^{1/({2n+1})}=\frac{1}{\sqrt{3}}$$
+    which is impossible. $a_{2n+1}$ is a subsequence of $a_n$. We are given that $a_n$ has $\limsup\abs{a_n}^{1/n}=1/3$, meaning 
+    $1/3$ is the least upper bound for both $\abs{a_n}^{1/n}$ and forms at least an upper bound for its subsequences.
+    However, if the radius of convergence is $\sqrt{3}$, then the subsequence of odd coefficients has a larger supremum (since $1/\sqrt{3}>1/3$), contradicting the definition
+    of the supremum. I think this means that the radius of convergence is at least $3$, and may be greater, but cannot be smaller.
   \end{enumerate}
 \end{soln}
 \end{document}
