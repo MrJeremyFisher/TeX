@@ -206,13 +206,26 @@ $$U_1=\frac{\hbar\omega}{e^{\hbar\omega/k_BT}-1}$$
   $$n_\omega=\frac{L\omega}{\pi v}.$$
   Since we restrict $\sqrt{n_x^2+n_y^2+n_z^2}$ to a constant, the surface defines a sphere. The volume of such a sphere is
   $$V_\omega=\frac{1}{8}\frac{4}{3}\pi\left(\frac{L\omega}{\pi v}\right)^3=\frac{\pi}{6}\left(\frac{L\omega}{\pi v}\right)^3$$
-  and hence 
-  $$g(\omega)=\frac{1}{2\pi^2}\left(\frac{L}{ v}\right)^3\omega^2.$$
+  where the $1/8$ restricts us to the octant of positive $n_i$ values. We then obtain, remembering to divide by the volume per state,
+  $$g(\omega)=\frac{1}{6\pi^2}\left(\frac{L}{ v}\right)^3\omega^2.$$
   The integral for average energy is then
-  $$U=\int_{\omega_{min}}^{\omega_{max}}\frac{1}{2\pi^2}\left(\frac{L}{ v}\right)^3\omega^2\frac{\hbar\omega}{e^{\hbar\omega/k_BT}-1}d\omega$$
+  $$U=\int_{\omega_{min}}^{\omega_{max}}\frac{1}{6\pi^2}\left(\frac{L}{ v}\right)^3\omega^2\frac{\hbar\omega}{e^{\hbar\omega/k_BT}-1}d\omega$$
   or
-  $$U=\frac{\hbar}{2\pi^2}\left(\frac{L}{ v}\right)^3\int_{v\pi\sqrt{3}/L}^{v\pi L\sqrt{3}/a^2}\frac{\omega^3}{e^{\hbar\omega/k_BT}-1}d\omega.$$
-  \item If $k_BT\gg \hbar\omega$ then $e^{\hbar\omega/k_BT}-1\to 0$ and the integral diverges???
+  $$U=\frac{\hbar}{6\pi^2}\left(\frac{L}{ v}\right)^3\int_{v\pi\sqrt{3}/L}^{v\pi L\sqrt{3}/a^2}\frac{\omega^3}{e^{\hbar\omega/k_BT}-1}d\omega.$$
+  \item If $k_BT\gg \hbar\omega$ then $e^{\hbar\omega/k_BT}-1\to 0$. Maybe a Taylor expansion is warranted,
+  $$e^{\hbar\omega/k_BT}\approx 1+(\hbar\omega/k_BT)$$
+  so $$e^{\hbar\omega/k_BT}-1\approx \frac{\hbar\omega}{k_BT}$$
+  and
+  \begin{align*}
+    U&\approx\frac{\hbar}{6\pi^2}\left(\frac{L}{ v}\right)^3\int_{v\pi\sqrt{3}/L}^{v\pi L\sqrt{3}/a^2}\frac{\omega^3}{\frac{\hbar\omega}{k_BT}}d\omega\\
+    &=\frac{k_BT}{6\pi^2}\left(\frac{L}{ v}\right)^3\int_{v\pi\sqrt{3}/L}^{v\pi L\sqrt{3}/a^2}\omega^2d\omega\\
+    &=\frac{k_BT}{18\pi^2}\left(\frac{L}{ v}\right)^3\left[\left(\frac{v\pi L\sqrt{3}}{a^2}\right)^3-\left(\frac{v\pi\sqrt{3}}{L}\right)^3\right].
+  \end{align*}
+  Recall then that heat capacity at constant volume (which seems apt for a solid) is defined as 
+  \begin{align*}
+    C_V=\left.\frac{\partial U}{\partial T}\right)_V&\approx\frac{k_B}{18\pi^2}\left(\frac{L}{ v}\right)^3\left[\left(\frac{v\pi L\sqrt{3}}{a^2}\right)^3-\left(\frac{v\pi\sqrt{3}}{L}\right)^3\right]\\
+    &=\frac{k_B\pi}{2\sqrt{3}}\left[\left(\frac{L}{a}\right)^6-1\right]\\
+  \end{align*}
 \end{enumerate}
 \end{soln}
 \end{document}
